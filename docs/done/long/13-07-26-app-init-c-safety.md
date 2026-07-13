@@ -1,11 +1,14 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-13
 area:
   - security
 ---
+
+**Commits:**
+- app — no commit yet: `app/` has no Git repository at the user's request. All code files below remain on disk, uncommitted.
 
 # ТЗ: vuelta — часть C. Автофикс, CVE-скан и безопасность
 
@@ -62,3 +65,5 @@ CVE-скан ловит только **известные** уязвимости
 - Part E (критерии приёмки #2, #3 проверяют именно эти сценарии): `docs/backlog/todo/13-07-26-app-init-e-acceptance.md`
 - Part F (изоляция runner): `docs/backlog/todo/13-07-26-app-init-f-runner-isolation.md`
 - Part G (production deploy worker): `docs/backlog/todo/13-07-26-app-init-g-production-deploy.md`
+
+[Short summary](../short/13-07-26-app-init-c-safety.md)

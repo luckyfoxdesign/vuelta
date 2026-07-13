@@ -8,3 +8,4 @@
 - 2026-07-13 · [Устранить shell injection и усилить контейнер updater](short/13-07-26-app-fix-updater-command-isolation.md)
 - 2026-07-13 · [vuelta — часть A: стек, архитектура, конфигурация](short/13-07-26-app-init-a-core.md)
 - 2026-07-13 · [vuelta — часть B: основной пайплайн апдейта](short/13-07-26-app-init-b-pipeline.md)
+- 2026-07-13 · [vuelta — часть C: автофикс, CVE-скан и безопасность](short/13-07-26-app-init-c-safety.md)
