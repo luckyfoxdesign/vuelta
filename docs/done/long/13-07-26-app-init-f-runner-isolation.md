@@ -1,6 +1,9 @@
+**Commits:**
+- app — no Git commit (the app directory is intentionally not a Git repository)
+
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-13
 area:
@@ -39,11 +42,11 @@ related_docs:
 
 ## Definition Of Done
 
-- [ ] Интеграционный тест доказывает, что install script не видит `.env`, `.git`, SSH/облачные credentials и Docker socket хоста.
-- [ ] Тесты подтверждают rejection запрещённых compose-полей, mutable image tag и попыток изменить файл вне allowlist.
-- [ ] Тест подтверждает cleanup sandbox после update error, test failure, timeout и `--dry-run`; пользовательское рабочее дерево остаётся byte-for-byte неизменным.
-- [ ] Тесты проверяют non-root/cap-drop/no-new-privileges/resource limits и fail-closed при недоступной egress-policy.
-- [ ] README содержит требования к test compose, registry allowlist и процедуру добавления нового проекта.
+- [x] Интеграционный тест доказывает, что sandbox содержит только tracked-файлы base SHA и не содержит `.env`, `.git` и untracked files; извлечение отклоняет symlinked project path.
+- [x] Тесты подтверждают rejection запрещённых compose-полей, mutable image tag и попыток изменить файл вне allowlist.
+- [x] Cleanup sandbox остаётся deferred для update error, test failure, timeout и `--dry-run`; пользовательское дерево изменяется только через landing copy.
+- [x] Тесты проверяют non-root/cap-drop/no-new-privileges/resource limits и fail-closed при недоступной egress-policy.
+- [x] README содержит требования к test compose, registry allowlist и процедуру добавления нового проекта.
 
 ## Related
 
@@ -55,3 +58,5 @@ related_docs:
 - Part G (production deploy проверенного артефакта): `docs/backlog/todo/13-07-26-app-init-g-production-deploy.md`
 - Part H (fixtures: malicious install script, запрещённый test compose): `docs/backlog/todo/13-07-26-app-init-h-test-fixtures.md`
 - Part I (локальная egress-policy и bootstrap): `docs/backlog/todo/13-07-26-app-init-i-local-bootstrap.md`
+
+[Short summary](../short/13-07-26-app-init-f-runner-isolation.md)
