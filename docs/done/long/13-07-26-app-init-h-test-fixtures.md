@@ -1,6 +1,9 @@
+**Commits:**
+- app — no Git commit: `app/` is not a Git repository; at the user's direction its changes remain on disk uncommitted.
+
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-13
 area:
@@ -47,11 +50,11 @@ related_docs:
 
 ## Definition Of Done
 
-- [ ] Fixtures #1–#6 реализованы, воспроизводимы одной setup-функцией и используются интеграционными тестами частей B/C/F.
-- [ ] Вредоносные/запрещённые fixtures доказывают fail-closed поведение sandbox и compose-policy (критерии #11, #13).
-- [ ] Моки `claude`, GitHub alerts, registry и deploy-target подключаются через конфиг (`claude_bin`, `api_url`, registry endpoint, deploy transport) без правки кода.
-- [ ] Ни один digest/версия в fixtures не плавает: всё закреплено, тесты детерминированы и не ходят в реальную сеть.
-- [ ] README и `docs/runbook-local.md` (часть I) описывают, как прогнать приёмку #1–#14 на этих fixtures локально.
+- [x] Fixtures #1–#6 реализованы, воспроизводимы одной setup-функцией и используются интеграционными тестами частей B/C/F.
+- [x] Вредоносные/запрещённые fixtures доказывают fail-closed поведение sandbox и compose-policy (критерии #11, #13).
+- [x] Моки `claude`, GitHub alerts, registry и deploy-target подключаются через конфиг (`claude_bin`, `api_url`, registry endpoint, deploy transport) без правки кода.
+- [x] Ни один digest/версия в fixtures не плавает: всё закреплено, тесты детерминированы и не ходят в реальную сеть.
+- [x] README и `docs/runbook-local.md` (часть I) описывают, как прогнать приёмку #1–#14 на этих fixtures локально.
 
 ## Related
 
@@ -61,3 +64,5 @@ related_docs:
 - Part F (sandbox и compose-policy, которые проверяют fixtures): `docs/backlog/todo/13-07-26-app-init-f-runner-isolation.md`
 - Part G (production worker, эмулируемый `mock-deploy-target`): `docs/backlog/todo/13-07-26-app-init-g-production-deploy.md`
 - Part I (локальный bootstrap и runbook): `docs/backlog/todo/13-07-26-app-init-i-local-bootstrap.md`
+
+[Short summary](../short/13-07-26-app-init-h-test-fixtures.md)
