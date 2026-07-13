@@ -9,3 +9,4 @@
 - 2026-07-13 · [vuelta — часть A: стек, архитектура, конфигурация](short/13-07-26-app-init-a-core.md)
 - 2026-07-13 · [vuelta — часть B: основной пайплайн апдейта](short/13-07-26-app-init-b-pipeline.md)
 - 2026-07-13 · [vuelta — часть C: автофикс, CVE-скан и безопасность](short/13-07-26-app-init-c-safety.md)
+- 2026-07-13 · [vuelta — часть D: deploy-кандидаты, уведомления, CLI и логи](short/13-07-26-app-init-d-deploy-notify.md)

@@ -1,13 +1,27 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-13
 area:
   - deploy
   - cli
   - ops
+related_code:
+  - app/cmd/vuelta/main.go
+  - app/deploy/com.vuelta.run.plist
+  - app/deploy/vuelta.service
+  - app/deploy/vuelta.timer
+  - app/internal/config/config.go
+  - app/internal/gitops/gitops.go
+  - app/internal/logging/logging.go
+  - app/internal/notify/notify.go
+  - app/internal/pipeline/pipeline.go
+  - app/internal/tasks/tasks.go
 ---
+
+**Commits:**
+- app — no commit: `app/` has no Git repository; at the user's direction its changes remain on disk as an uncommitted working folder.
 
 # ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование
 
@@ -79,3 +93,5 @@ vuelta deploy enqueue --project NAME --commit SHA  # создать кандид
 - Part G (исполнение deploy-кандидата): `docs/backlog/todo/13-07-26-app-init-g-production-deploy.md`
 - Part H (fixtures для локальной проверки CLI/уведомлений): `docs/backlog/todo/13-07-26-app-init-h-test-fixtures.md`
 - Part I (локальный bootstrap и runbook): `docs/backlog/todo/13-07-26-app-init-i-local-bootstrap.md`
+
+[Short summary](../short/13-07-26-app-init-d-deploy-notify.md)
