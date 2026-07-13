@@ -126,7 +126,8 @@ pinned update image. Never replace a digest with `latest` or a tag alone.
 | #7 | `README.md` and this runbook. |
 | #10 | in-memory paginated `mock-github-alerts`, with and without its read-only token. |
 | #11, #13 | malicious-postinstall, escape-symlink, and every `bad-compose-*` fixture. |
-| #12, #14 | deterministic mock registry/deploy target and the Docker CVE fixture. |
+| #12 | deterministic mock registry/deploy target: signed immutable candidate, health/smoke failure, and rollback to the previous digest. |
+| #14 | `docker-app-cve`: exact base-image and runtime-image digest findings, across the configured platform, block the update/deploy handoff. |
 
 The complete deterministic suite is the first command in this runbook. Do
 not point acceptance fixtures at a production repository, registry, deploy

@@ -1,6 +1,9 @@
+**Commits:**
+- app `e7b6f9f` — "feat: bootstrap vuelta app"
+
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-13
 area:
@@ -59,15 +62,15 @@ area:
 
 ## Definition Of Done
 
-- [ ] Part A реализована (стек, архитектура, конфиг, апдейтеры)
-- [ ] Part B реализована (основной пайплайн, тесты в Docker)
-- [ ] Part C реализована (автофикс, CVE-скан, требования безопасности)
-- [ ] Part D реализована (deploy-задача, уведомления, CLI, планировщик, логи)
-- [ ] Part F реализована (изолированный runner и compose policy)
-- [ ] Part G реализована (production deploy worker и rollback)
-- [ ] Part H реализована (fixtures и моки для приёмки)
-- [ ] Part I реализована (bootstrap `app/`, сборка, egress-policy, runbook)
-- [ ] Критерии приёмки 1–14 выше выполнены
+- [x] Part A реализована (стек, архитектура, конфиг, апдейтеры)
+- [x] Part B реализована (основной пайплайн, тесты в Docker)
+- [x] Part C реализована (автофикс, CVE-скан, требования безопасности)
+- [x] Part D реализована (deploy-задача, уведомления, CLI, планировщик, логи)
+- [x] Part F реализована (изолированный runner и compose policy)
+- [x] Part G реализована (production deploy worker и rollback)
+- [x] Part H реализована (fixtures и моки для приёмки)
+- [x] Part I реализована (bootstrap `app/`, сборка, egress-policy, runbook)
+- [x] Критерии приёмки 1–14 выше выполнены
 
 ## Related
 
@@ -79,3 +82,5 @@ area:
 - Part G: `docs/backlog/todo/13-07-26-app-init-g-production-deploy.md`
 - Part H: `docs/backlog/todo/13-07-26-app-init-h-test-fixtures.md`
 - Part I: `docs/backlog/todo/13-07-26-app-init-i-local-bootstrap.md`
+
+[Short summary](../short/13-07-26-app-init-e-acceptance.md)
