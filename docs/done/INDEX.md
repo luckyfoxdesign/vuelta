@@ -5,5 +5,6 @@
 - 2026-07-13 · [Закрыть обходы Compose policy за пределы sandbox](short/13-07-26-app-fix-compose-policy-boundaries.md)
 - 2026-07-13 · [Исправить commit/push после autofix в dry-run](short/13-07-26-app-fix-dry-run-autofix.md)
 - 2026-07-13 · [Привести Go-операции и проверки к правилам качества](short/13-07-26-app-fix-go-quality-cancellation.md)
+- 2026-07-13 · [Устранить shell injection и усилить контейнер updater](short/13-07-26-app-fix-updater-command-isolation.md)
 - 2026-07-13 · [vuelta — часть A: стек, архитектура, конфигурация](short/13-07-26-app-init-a-core.md)
 - 2026-07-13 · [vuelta — часть B: основной пайплайн апдейта](short/13-07-26-app-init-b-pipeline.md)
