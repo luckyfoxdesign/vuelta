@@ -1,6 +1,6 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-13
 area:
@@ -10,7 +10,21 @@ area:
 related_docs:
   - docs/backlog/todo/13-07-26-app-init-d-deploy-notify.md
   - docs/runbook-prod.md
+related_code:
+  - app/cmd/vuelta/main.go
+  - app/config.example.yaml
+  - app/deploy/vuelta-deploy-worker.service
+  - app/deploy/vuelta-deploy-worker.timer
+  - app/internal/config/config.go
+  - app/internal/deployworker/compose.go
+  - app/internal/deployworker/tag.go
+  - app/internal/deployworker/verify.go
+  - app/internal/deployworker/worker.go
+  - app/internal/tasks/tasks.go
 ---
+
+**Commits:**
+- app — no commit: `app/` has no Git repository; at the user's direction its changes remain on disk as an uncommitted working folder.
 
 # ТЗ: vuelta — часть G. Проверяемый production deploy и rollback
 
@@ -35,12 +49,12 @@ related_docs:
 
 ## Definition Of Done
 
-- [ ] E2E-тест разворачивает конкретный digest, а изменение mutable registry tag не меняет применяемый артефакт.
-- [ ] Поддельный/неподписанный tag, неверный SHA, digest или повторный candidate отклоняются до изменения сервиса.
-- [ ] Тест health-check failure автоматически откатывает previous digest и сообщает `rolled_back`; успешный rollout сообщает `healthy`.
-- [ ] Проверены project lock, restart worker, идемпотентность и сохранение статуса после сбоя питания/процесса.
-- [ ] Тест подтверждает, что worker не меняет production `.env`, TLS/firewall/SSH и не запускает неразрешённые database migrations.
-- [ ] README и `docs/runbook-prod.md` описывают ключи подписи, добавление проекта, health/smoke checks, ручной rollback и recovery из состояния `failed`.
+- [x] E2E-тест разворачивает конкретный digest, а изменение mutable registry tag не меняет применяемый артефакт.
+- [x] Поддельный/неподписанный tag, неверный SHA, digest или повторный candidate отклоняются до изменения сервиса.
+- [x] Тест health-check failure автоматически откатывает previous digest и сообщает `rolled_back`; успешный rollout сообщает `healthy`.
+- [x] Проверены project lock, restart worker, идемпотентность и сохранение статуса после сбоя питания/процесса.
+- [x] Тест подтверждает, что worker не меняет production `.env`, TLS/firewall/SSH и не запускает неразрешённые database migrations.
+- [x] README и `docs/runbook-prod.md` описывают ключи подписи, добавление проекта, health/smoke checks, ручной rollback и recovery из состояния `failed`.
 
 ## Related
 
@@ -49,3 +63,5 @@ related_docs:
 - Part H (mock production target для E2E-теста deploy): `docs/backlog/todo/13-07-26-app-init-h-test-fixtures.md`
 - Part I (локальный bootstrap, ключи подписи, runbook): `docs/backlog/todo/13-07-26-app-init-i-local-bootstrap.md`
 - Production runbook: `docs/runbook-prod.md`
+
+[Short summary](../short/13-07-26-app-init-g-production-deploy.md)

@@ -66,39 +66,52 @@ Then:
 - If the change adds env variables: document them in `.env.example` and add real values to the server `.env` before deploying code that requires them.
 - If the change includes migrations: confirm a fresh backup exists (see Backup / Restore).
 
-## Deploy
+## Verified Production Deploy
+
+Do not deploy from a server checkout with `git pull`, rebuild an image on the
+server, or select an image tag. The production worker accepts a CI-delivered
+candidate only when its signed queue record or signed annotated tag and signed
+manifest match the candidate ID, project, commit SHA, image digest, and
+manifest digest.
+
+1. Install `deploy/vuelta-deploy-worker.service` and
+   `deploy/vuelta-deploy-worker.timer` with a dedicated `vuelta-deploy` user.
+   Its state, queue, and manifest directories must be `0700`; their files must
+   be `0600`. The worker has public Ed25519 verification keys in
+   `/etc/vuelta/config.yaml`; private signing keys remain in CI/delivery.
+2. Configure one allowlisted image repository, fixed Compose file/service,
+   HTTPS (or loopback HTTP) health URL, and smoke URL per project. The service
+   image must be `${VUELTA_IMAGE}`.
+3. Enable the timer. It runs `vuelta deploy worker /etc/vuelta/config.yaml`,
+   pulls only `repository@sha256:<candidate-digest>`, saves the current
+   RepoDigest as its rollback target, then performs health and smoke checks.
+
+For a manual, read-only check, inspect the service/timer and the secret-free
+worker status records. Do not print the production config or `.env`:
 
 ```bash
-ssh [your-server-alias] "cd [~/project-path] && bash scripts/deploy.sh"
+ssh [your-server-alias] "systemctl status vuelta-deploy-worker.timer --no-pager"
+ssh [your-server-alias] "journalctl -u vuelta-deploy-worker.service -n 50 --no-pager"
 ```
 
-After deploy, verify:
-
-```bash
-ssh [your-server-alias] "cd [~/project-path] && docker compose -f compose.prod.yml ps"
-curl -fsS https://[domain]/[healthcheck-path]
-```
-
-`scripts/deploy.sh` should run: `git pull`, `docker compose -f compose.prod.yml build`, migrations if needed, then `docker compose -f compose.prod.yml up -d`.
-
-<!-- Describe ordering: whether migrations run before new containers, whether downtime is expected, etc. -->
+The worker transitions candidate state through `pending`, `running`,
+`healthy`, `failed`, or `rolled_back`. On any deploy timeout, failed health or
+smoke check, or a restart while `running`, it deploys the saved previous digest
+and repeats the health check. Alerts carry only project, candidate ID, status,
+and image digest.
 
 ## Rollback
 
-1. Find a previous version: `git log --oneline -n 5`.
-2. On the VPS:
+Automatic rollback is the normal path. If it reports `failed` because the
+previous digest is unavailable or unhealthy, stop further candidate delivery,
+preserve `/var/lib/vuelta/deploy-state/` for investigation, and use the
+project's separately approved break-glass adapter to deploy the recorded
+`previous_digest`. Verify health before accepting another candidate. Never use
+`git checkout`, a mutable tag, or a server-side image build as rollback.
 
-```bash
-ssh [your-server-alias]
-cd [~/project-path]
-git checkout <prev-sha>
-docker compose -f compose.prod.yml build
-docker compose -f compose.prod.yml up -d
-```
-
-3. If database migrations exist, document how to downgrade or restore before switching code.
-
-After rollback, return HEAD to main: `git checkout main && bash scripts/deploy.sh`.
+Database migrations are not part of this worker. Run them only through a
+separately approved migration adapter with a current backup, proven
+reversibility, and a documented data rollback plan.
 
 ## Backup / Restore
 
