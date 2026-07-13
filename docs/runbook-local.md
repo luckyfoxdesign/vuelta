@@ -1,25 +1,133 @@
-# Local Development Runbook
+# Local Vuelta Runbook
 
-<!-- TEMPLATE: replace repo names, commands, and ports for your stack. Delete this comment after setup. -->
+This is the reproducible local path for Vuelta. The workspace repository is
+documentation only and is never deployed. Routing and TLS for
+`vuelta.luckyfox.design` belong to the separate `dev/traefik-apps` project.
 
-Local development commands for `[project-name]`. The workspace itself is not deployed.
+## Host prerequisites
 
-## app
+- `git`, Docker Engine/Desktop, and Docker Compose v2;
+- `trivy` or `osv-scanner` available to the `vuelta` process for the CVE gate;
+- `crane` or Docker's `docker manifest inspect` for deliberate digest refreshes;
+- Go 1.26 only when building binaries; all tests, linting, dependency work,
+  and cross-compilation run through Docker.
+
+Start from the workspace root. Do not run Poetry, uv, pip-tools, npm, pnpm,
+or Bun on the host.
 
 ```bash
 cd app
-docker compose up
 docker compose run --rm test
+docker compose run --rm race
 docker compose run --rm lint
-# Add migration/seed commands if needed.
+make build
 ```
 
-<!-- If compose uses a fixed `name:`, note it here so volumes/networks do not depend on the parent directory name. -->
+`make build` writes `bin/vuelta-darwin-arm64` and
+`bin/vuelta-linux-amd64`. It is the single command covering acceptance
+criterion #5.
 
-## nginx
+## Local egress policy
 
-Production nginx lives in the `nginx/` repo. It usually runs only in production, not locally.
+Package-manager code has network access only through the checked-in local
+forward proxy. Its update network is Docker-internal, so an updater cannot
+fall back to Docker's default bridge. Start the proxy before a real update:
 
-Details: `nginx/README.md`.
+```bash
+cd app
+docker compose up -d egress-proxy
+docker compose ps egress-proxy
+```
 
-<!-- Add sections for other repos, such as landing/admin, as they appear. -->
+The allowlist lives in `app/egress/main.go` and includes PyPI, npm, Bun,
+GitHub/GHCR, and the Docker registry endpoints used by the supported
+updaters. Add a required registry deliberately to that list, rebuild the
+proxy, and review the change before adding its workspace. The proxy must stay
+on both the default network and `vuelta-update-egress`; update containers join
+only the latter and get `HTTP(S)_PROXY` from Vuelta.
+
+If the network or proxy container is missing, `vuelta run` returns an
+`updater egress policy unavailable` error before launching an update
+container. There is no local bypass flag and CI/acceptance runs must not add
+one. Stop the proxy after manual work if desired:
+
+```bash
+docker compose stop egress-proxy
+```
+
+## Configuration and fixtures
+
+Create the user configuration with restrictive permissions. Never put a
+GitHub token directly in YAML: `token_env: GITHUB_TOKEN` names an optional
+environment variable, which is consumed only by the read-only GitHub client
+and is never passed into update/test containers.
+
+```bash
+mkdir -p ~/.config/vuelta
+cp app/config.example.yaml ~/.config/vuelta/config.yaml
+chmod 600 ~/.config/vuelta/config.yaml
+```
+
+Edit only the intentional local values: `workspaces[].path`, each workspace's
+test profile, the repository remote/branch, and optional notification targets.
+For a private GitHub remote, use a fine-grained token with only
+**Dependabot alerts: read** and export it in the shell that runs Vuelta; do
+not echo it or place it in a file. Use the fixture setup from
+`internal/testfixture` to create fresh temporary Git repositories from
+`app/testdata/fixtures/projects/`; fixtures are deliberately not stored with
+nested `.git` directories.
+
+`testdata/fixtures/mock-claude/claude` is the `claude_bin` stand-in for the
+autofix tests. The Go fixture helpers start deterministic mock registry,
+GitHub-alert, and deploy-target boundaries; they do not contact public
+services. For a manual integration run, point the test configuration at those
+mock endpoints and retain the strict proxy for the actual package registries.
+
+Validate the configuration before any update:
+
+```bash
+app/bin/vuelta-darwin-arm64 config validate ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 run --dry-run ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 run --project api-service ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 scan --project api-service ~/.config/vuelta/config.yaml
+```
+
+Use the Linux binary on Linux. `--dry-run` still creates and removes a
+sandbox; it never commits, pushes, or creates a deploy candidate. A normal
+run uses the configured review branch by default.
+
+## Refreshing image pins
+
+`config.example.yaml` contains real arm64 manifest digests obtained on
+2026-07-14. Refresh them only during an explicit image/toolchain update:
+
+```bash
+docker manifest inspect --verbose python:3.12-slim
+docker manifest inspect --verbose ghcr.io/astral-sh/uv:0.6.14
+docker manifest inspect --verbose node:22
+```
+
+Record the chosen platform digest in the config, retain the human-readable
+tag/version, run `vuelta config validate` with a fixture config, then execute
+the Docker test/lint suite. Update the corresponding exact `poetry`,
+`pip_tools`, or `npm_check_updates` version only after testing it in the
+pinned update image. Never replace a digest with `latest` or a tag alone.
+
+## Acceptance checklist
+
+| Criterion | Local evidence |
+|---|---|
+| #1 | `py-poetry-ok`, `node-pnpm-ok`, `docker-app-ok` through the fixture pipeline. |
+| #2, #8 | `py-poetry-failtest` plus `mock-claude` in fix and failure modes. |
+| #3, #9 | `node-pnpm-cve` and its deterministic vulnerability report. |
+| #4 | `vuelta config validate` with missing-path, non-Git, invalid-stack, and non-0600 fixture configs. |
+| #5 | `make build`. |
+| #6 | `docker compose run --rm test` (and `race` for concurrent coverage). |
+| #7 | `README.md` and this runbook. |
+| #10 | in-memory paginated `mock-github-alerts`, with and without its read-only token. |
+| #11, #13 | malicious-postinstall, escape-symlink, and every `bad-compose-*` fixture. |
+| #12, #14 | deterministic mock registry/deploy target and the Docker CVE fixture. |
+
+The complete deterministic suite is the first command in this runbook. Do
+not point acceptance fixtures at a production repository, registry, deploy
+target, or host credential store.

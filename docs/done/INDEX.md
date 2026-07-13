@@ -13,3 +13,4 @@
 - 2026-07-13 · [Isolated update and test runner](short/13-07-26-app-init-f-runner-isolation.md)
 - 2026-07-13 · [vuelta — часть G: проверяемый production deploy и rollback](short/13-07-26-app-init-g-production-deploy.md)
 - 2026-07-13 · [vuelta — часть H: fixtures и моки для локальной проверки](short/13-07-26-app-init-h-test-fixtures.md)
+- 2026-07-13 · [vuelta — часть I: локальный bootstrap, сборка и runbook](short/13-07-26-app-init-i-local-bootstrap.md)
