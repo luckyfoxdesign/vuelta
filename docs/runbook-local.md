@@ -7,7 +7,7 @@ documentation only and is never deployed. Routing and TLS for
 ## Host prerequisites
 
 - `git`, Docker Engine/Desktop, and Docker Compose v2;
-- `trivy` or `osv-scanner` available to the `vuelta` process for the CVE gate;
+- Docker access for the containerized Trivy/OSV-Scanner CVE gate;
 - `crane` or Docker's `docker manifest inspect` for deliberate digest refreshes;
 - Go 1.26 only when building binaries; all tests, linting, dependency work,
   and cross-compilation run through Docker.
@@ -70,7 +70,11 @@ chmod 600 ~/.config/vuelta/config.yaml
 
 Edit only the intentional local values: `workspaces[].path`, each workspace's
 test profile, the repository remote/branch, and optional notification targets.
-For a private GitHub remote, use a fine-grained token with only
+Set `vuln_scan.dependency_source` to exactly one of `trivy`, `osv-scanner`, or
+`github-dependabot`; it replaces the former `vuln_scan.tool` and
+`github_advisories.enabled` switches. Image scans remain independent of that
+choice and use Trivy for OS packages only. For a private GitHub remote with
+`github-dependabot` selected, use a fine-grained token with only
 **Dependabot alerts: read** and export it in the shell that runs Vuelta; do
 not echo it or place it in a file. Use the fixture setup from
 `internal/testfixture` to create fresh temporary Git repositories from
