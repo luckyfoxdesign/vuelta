@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-14 · [Containerized vulnerability scanner](short/14-07-26-app-vulnscan-containerize.md)
 - 2026-07-13 · [Закрыть обходы Compose policy за пределы sandbox](short/13-07-26-app-fix-compose-policy-boundaries.md)
 - 2026-07-13 · [Исправить commit/push после autofix в dry-run](short/13-07-26-app-fix-dry-run-autofix.md)
 - 2026-07-13 · [Привести Go-операции и проверки к правилам качества](short/13-07-26-app-fix-go-quality-cancellation.md)
