@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-14 · [Deterministic configuration-init wizard](short/14-07-26-app-config-init-wizard.md)
 - 2026-07-14 · [Separate dependency and image vulnerability sources](short/14-07-26-app-select-dependency-vulnerability-source.md)
 - 2026-07-14 · [Containerized vulnerability scanner](short/14-07-26-app-vulnscan-containerize.md)
 - 2026-07-13 · [Закрыть обходы Compose policy за пределы sandbox](short/13-07-26-app-fix-compose-policy-boundaries.md)

@@ -57,19 +57,43 @@ docker compose stop egress-proxy
 
 ## Configuration and fixtures
 
-Create the user configuration with restrictive permissions. Never put a
-GitHub token directly in YAML: `token_env: GITHUB_TOKEN` names an optional
-environment variable, which is consumed only by the read-only GitHub client
-and is never passed into update/test containers.
+Create the user configuration with the deterministic init wizard. It inspects
+only the project directory you name, and only supported project-root manifests,
+lock files, Dockerfiles, and Compose files. It does not inspect parent
+directories, `.env` files, credentials, or send project metadata to a service.
+The resulting file is validated before it is written and is created as `0600`.
 
 ```bash
-mkdir -p ~/.config/vuelta
-cp app/config.example.yaml ~/.config/vuelta/config.yaml
-chmod 600 ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 config init /absolute/path/to/project ~/.config/vuelta/config.yaml
 ```
 
-Edit only the intentional local values: `workspaces[].path`, each workspace's
-test profile, the repository remote/branch, and optional notification targets.
+When detection finds more than one supported stack, package manager, Compose
+file, or test service, the wizard asks you to select one. It also asks for a
+branch or remote if Git cannot determine one. Existing files are never
+overwritten unless `--force` is supplied. For scripts and CI, pass all values
+that cannot be uniquely detected instead of relying on prompts:
+
+```bash
+app/bin/vuelta-darwin-arm64 config init --non-interactive \
+  --stack node --package-manager pnpm \
+  --compose-file compose.yml --test-service test \
+  --branch main --remote origin \
+  --allow-path package.json --allow-path pnpm-lock.yaml \
+  /absolute/path/to/project ~/.config/vuelta/config.yaml
+```
+
+For a Docker stack, additionally pass `--docker-file` and `--runtime-image`
+when they cannot be uniquely detected. Each runtime image must be an immutable
+`@sha256:` reference. The wizard rejects Compose, Dockerfile, and allowlist
+paths that escape the selected project. It uses safe defaults for the pinned
+scanner/update images and egress policy; no notification destination or token
+is populated.
+
+Never put a GitHub token directly in YAML: `token_env: GITHUB_TOKEN` names an
+optional environment variable, which is consumed only by the read-only GitHub
+client and is never passed into update/test containers. If you prefer to edit
+a template, `app/config.example.yaml` remains available.
+
 Set `vuln_scan.dependency_source` to exactly one of `trivy`, `osv-scanner`, or
 `github-dependabot`; it replaces the former `vuln_scan.tool` and
 `github_advisories.enabled` switches. Image scans remain independent of that
