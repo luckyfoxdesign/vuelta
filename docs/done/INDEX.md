@@ -3,6 +3,7 @@
 
 ## app
 - 2026-07-14 · [Deterministic configuration-init wizard](short/14-07-26-app-config-init-wizard.md)
+- 2026-07-14 · [Локальный режим обновления пакетов без Git и Docker](short/14-07-26-app-local-direct-package-updates.md)
 - 2026-07-14 · [Разделить поиск обновлений пакетов и их применение](short/14-07-26-app-package-update-snapshots.md)
 - 2026-07-14 · [Separate dependency and image vulnerability sources](short/14-07-26-app-select-dependency-vulnerability-source.md)
 - 2026-07-14 · [Containerized vulnerability scanner](short/14-07-26-app-vulnscan-containerize.md)
