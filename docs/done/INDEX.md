@@ -12,6 +12,7 @@
 - 2026-07-16 · [Harden Git process boundary](short/16-07-26-app-harden-git-process-boundary.md)
 - 2026-07-16 · [Harden Local Tool Resolution](short/16-07-26-app-harden-local-tool-resolution.md)
 - 2026-07-16 · [Pin Lint Image Digest](short/16-07-26-app-pin-lint-image-digest.md)
+- 2026-07-16 · [Protect notification secrets](short/16-07-26-app-protect-notification-secrets.md)
 - 2026-07-15 · [CLI parser and help foundation](short/15-07-26-app-cli-ux-redesign-a-parser.md)
 - 2026-07-15 · [Project and config commands](short/15-07-26-app-cli-ux-redesign-b-project-config.md)
 - 2026-07-15 · [Unified scan and format-2 snapshots](short/15-07-26-app-cli-ux-redesign-c-scan-snapshots.md)
