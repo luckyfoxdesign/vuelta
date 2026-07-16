@@ -2,7 +2,7 @@
 <!-- Aggregates repo maps. Repo internals live in <repo>/PROJECT_MAP.md. -->
 <!-- Read this before scanning the workspace. -->
 
-Top-level map for the `[project-name]` workspace.
+Top-level map for the `vuelta` workspace.
 
 ## Map Contract
 
@@ -17,16 +17,17 @@ Top-level map for the `[project-name]` workspace.
 ## Workspace Layout
 
 ```text
-dev/[project-name]/
+dev/vuelta/
 ├── AGENTS.md, CLAUDE.md, PROJECT_MAP.md
 ├── docs/                     # product docs; docs/wip is gitignored
 ├── scripts/                  # workspace scripts, including update-project-map.sh
 ├── .claude/commands/         # workspace commands
 ├── _templates/sub-repo/      # template for new code repos
-├── app/PROJECT_MAP.md        # app repo, has its own update-project-map.sh
-├── landing/PROJECT_MAP.md    # landing repo, has its own update-project-map.sh
-└── nginx/PROJECT_MAP.md      # nginx repo, has its own update-project-map.sh
+├── app/PROJECT_MAP.md        # app repo (core tool), has its own update-project-map.sh
+└── landing/PROJECT_MAP.md    # landing repo, has its own update-project-map.sh
 ```
+
+Production routing/TLS for `vuelta.luckyfox.design` is handled by the external `dev/traefik-apps` project — not a repo in this workspace.
 
 ## Adding A Code Repo
 
@@ -44,7 +45,6 @@ Then replace `[project-name]` and `[repo-name]`, fill `CLAUDE.md`, `AGENTS.md`, 
 |---|---|---|
 | app | `app/PROJECT_MAP.md` | — |
 | landing | `landing/PROJECT_MAP.md` | — |
-| nginx | `nginx/PROJECT_MAP.md` | — |
 
 ## app
 
@@ -66,10 +66,6 @@ cd landing
 docker compose up
 docker compose run --rm build
 ```
-
-## nginx
-
-See `nginx/PROJECT_MAP.md`.
 
 ## Active Tasks
 

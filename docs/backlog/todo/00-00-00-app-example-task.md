@@ -13,7 +13,7 @@ related_code:
 
 <!-- TEMPLATE-EXAMPLE: sample task format, not a real task.
      Filename: dd-mm-yy-<project>-<slug>.md.
-     Frontmatter is required. project: app|landing|nginx|workspace|cross.
+     Frontmatter is required. project: app|landing|workspace|cross.
      For cross-repo tasks, add `projects: [a, b]`.
      Delete this file once the format is clear. -->
 
