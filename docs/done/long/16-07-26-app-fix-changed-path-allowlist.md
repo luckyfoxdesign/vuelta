@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-07-16
 area:
@@ -14,9 +14,12 @@ source:
   kind: observation
 ---
 
+**Commits:**
+- app `367ba33` — "fix: harden changed path allowlist"
+
 # Fix Changed Path Allowlist Semantics
 
-**Status:** todo, not started  
+**Status:** done
 **Finding:** F5-HIGH-006
 
 ## Goal
@@ -37,11 +40,11 @@ source:
 
 ## Definition Of Done
 
-- [ ] Root filename pattern не разрешает nested same-basename file.
-- [ ] Explicit nested path/glob работает одинаково на supported platforms.
-- [ ] Rename/delete/symlink/mode/non-regular changes по-прежнему fail closed.
-- [ ] Commit не может staged/commit path, не прошедший final policy check.
-- [ ] Default paths configinit имеют однозначную root-only семантику.
+- [x] Root filename pattern не разрешает nested same-basename file.
+- [x] Explicit nested path/glob работает одинаково на supported platforms.
+- [x] Rename/delete/symlink/mode/non-regular changes по-прежнему fail closed.
+- [x] Commit не может staged/commit path, не прошедший final policy check.
+- [x] Default paths configinit имеют однозначную root-only семантику.
 
 ## Regression Tests
 
@@ -52,3 +55,11 @@ source:
 ## Traceability
 
 `16-07-26-app-fix-changed-path-allowlist` → F5-HIGH-006 → `pathAllowed/DiffCheck/Commit` → full-path and staged-recheck tests.
+
+## Verification
+
+- `docker compose run --rm test`
+- `docker compose run --rm race`
+- `docker compose run --rm lint`
+
+[Short summary](../short/16-07-26-app-fix-changed-path-allowlist.md)
