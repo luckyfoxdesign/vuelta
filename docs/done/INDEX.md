@@ -7,6 +7,7 @@
 - 2026-07-16 · [Constrain GitHub token destination](short/16-07-26-app-constrain-github-token-destination.md)
 - 2026-07-16 · [Enforce Compose Test Policy On The Executed Model](short/16-07-26-app-enforce-compose-test-policy.md)
 - 2026-07-16 · [Fix Changed Path Allowlist Semantics](short/16-07-26-app-fix-changed-path-allowlist.md)
+- 2026-07-16 · [Harden Docker Command Boundary](short/16-07-26-app-harden-docker-command-boundary.md)
 - 2026-07-15 · [CLI parser and help foundation](short/15-07-26-app-cli-ux-redesign-a-parser.md)
 - 2026-07-15 · [Project and config commands](short/15-07-26-app-cli-ux-redesign-b-project-config.md)
 - 2026-07-15 · [Unified scan and format-2 snapshots](short/15-07-26-app-cli-ux-redesign-c-scan-snapshots.md)
