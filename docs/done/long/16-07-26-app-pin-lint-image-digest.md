@@ -1,21 +1,27 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-16
 area:
   - security
 related_code:
   - app/compose.yml
+  - app/internal/repopolicy/compose_images_test.go
+  - app/README.md
+  - app/PROJECT_MAP.md
 related_docs:
   - docs/wip/SECURITY_AUDIT_FABLE5.md
 source:
   kind: observation
 ---
 
+**Commits:**
+- app `bd375cc` — "fix: pin lint image digest"
+
 # Pin Lint Image Digest
 
-**Status:** todo, not started  
+**Status:** done
 **Finding:** F5-LOW-011
 
 ## Goal
@@ -35,10 +41,10 @@ Lint service использует `golangci/golangci-lint:v2.12.2-alpine` без
 
 ## Definition Of Done
 
-- [ ] Lint image имеет exact SHA-256 digest.
-- [ ] Digest соответствует документированному official artifact/platform policy.
-- [ ] Все non-local-build services проверяются одной static rule.
-- [ ] Обновление digest является явным reviewable change.
+- [x] Lint image имеет exact SHA-256 digest.
+- [x] Digest соответствует документированному official artifact/platform policy.
+- [x] Все non-local-build services проверяются одной static rule.
+- [x] Обновление digest является явным reviewable change.
 
 ## Regression Tests
 
@@ -48,3 +54,5 @@ Lint service использует `golangci/golangci-lint:v2.12.2-alpine` без
 ## Traceability
 
 `16-07-26-app-pin-lint-image-digest` → F5-LOW-011 → `app/compose.yml` lint service → static digest validation test.
+
+[Short summary](../short/16-07-26-app-pin-lint-image-digest.md)
