@@ -6,6 +6,7 @@
 - 2026-07-15 · [Project and config commands](short/15-07-26-app-cli-ux-redesign-b-project-config.md)
 - 2026-07-15 · [Unified scan and format-2 snapshots](short/15-07-26-app-cli-ux-redesign-c-scan-snapshots.md)
 - 2026-07-15 · [Deliberate single-snapshot updates](short/15-07-26-app-cli-ux-redesign-d-update.md)
+- 2026-07-15 · [CLI automation migration and legacy removal](short/15-07-26-app-cli-ux-redesign-e-migration.md)
 - 2026-07-14 · [Аудит безопасности: пути CLI, касающиеся машины пользователя](short/14-07-26-app-cli-host-security-audit.md)
 - 2026-07-14 · [Deterministic configuration-init wizard](short/14-07-26-app-config-init-wizard.md)
 - 2026-07-14 · [Локальный режим обновления пакетов без Git и Docker](short/14-07-26-app-local-direct-package-updates.md)

@@ -52,10 +52,23 @@ Run locally before every deploy:
 ```bash
 cd app
 docker compose run --rm test
+docker compose run --rm race
 docker compose run --rm lint
-docker compose -f compose.prod.yml build
-docker compose -f compose.prod.yml config --quiet  # validates compose + env interpolation without printing secrets
+docker compose run --rm build
+make build-linux
 ```
+
+For a scheduler release, install the matching `vuelta-linux-amd64` and
+`vuelta-scheduler-linux-amd64` artifacts together. Review
+`deploy/vuelta.service`, `deploy/vuelta.timer`, and the scheduler's explicit
+`--failure-policy` and `--findings-policy` before enabling the timer. The
+scheduler must invoke one JSON scan and one confirmed JSON update per ready
+snapshot; do not replace it with a shell parser or a hidden batch command.
+
+The Vuelta repository ships static CLI binaries and has no
+`compose.prod.yml`. Production projects managed by Vuelta must run their own
+Compose validation with `config --quiet` so interpolation is checked without
+printing secret values.
 
 <!-- If the prod stack can run locally, add the commands to start it against a local .env
      and hit the healthcheck before deploying. -->

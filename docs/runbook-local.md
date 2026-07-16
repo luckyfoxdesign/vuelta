@@ -23,9 +23,8 @@ docker compose run --rm lint
 make build
 ```
 
-`make build` writes `bin/vuelta-darwin-arm64` and
-`bin/vuelta-linux-amd64`. It is the single command covering acceptance
-criterion #5.
+`make build` writes `vuelta` and `vuelta-scheduler` binaries for darwin/arm64
+and linux/amd64 under `app/bin/`.
 
 ## Local egress policy
 
@@ -46,10 +45,10 @@ proxy, and review the change before adding its workspace. The proxy must stay
 on both the default network and `vuelta-update-egress`; update containers join
 only the latter and get `HTTP(S)_PROXY` from Vuelta.
 
-If the network or proxy container is missing, `vuelta run` returns an
-`updater egress policy unavailable` error before launching an update
-container. There is no local bypass flag and CI/acceptance runs must not add
-one. Stop the proxy after manual work if desired:
+If the network or proxy container is missing, `vuelta update SNAPSHOT_ID`
+returns an environment failure before launching an update container. There is
+no local bypass for a registered workspace. Stop the proxy after manual work
+if desired:
 
 ```bash
 docker compose stop egress-proxy
@@ -57,29 +56,34 @@ docker compose stop egress-proxy
 
 ## Configuration and fixtures
 
-Create the user configuration with the deterministic init wizard. It inspects
-only the project directory you name, and only supported project-root manifests,
-lock files, Dockerfiles, and Compose files. It does not inspect parent
-directories, `.env` files, credentials, or send project metadata to a service.
-The resulting file is validated before it is written and is created as `0600`.
+Create an empty protected config, then add each project explicitly. Project
+detection inspects only the named directory and supported project-root
+manifests, lock files, Dockerfiles, and Compose files. It does not inspect
+parent directories, `.env` files, credentials, or send project metadata to a
+service. Config writes are atomic and preserve comments and safe permissions.
 
 ```bash
-app/bin/vuelta-darwin-arm64 config init /absolute/path/to/project ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 config init --no-input \
+  --config ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
+  --name api-service --yes --no-input \
+  --config ~/.config/vuelta/config.yaml
 ```
 
 When detection finds more than one supported stack, package manager, Compose
-file, or test service, the wizard asks you to select one. It also asks for a
-branch or remote if Git cannot determine one. Existing files are never
-overwritten unless `--force` is supplied. For scripts and CI, pass all values
-that cannot be uniquely detected instead of relying on prompts:
+file, or test service, select the value explicitly. Existing configs are never
+overwritten by init; full replacement requires `config init --replace` plus a
+reviewed confirmation. For scripts and CI, pass all values that cannot be
+uniquely detected instead of relying on prompts:
 
 ```bash
-app/bin/vuelta-darwin-arm64 config init --non-interactive \
+app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
+  --name api-service --no-input --yes \
   --stack node --package-manager pnpm \
   --compose-file compose.yml --test-service test \
   --branch main --remote origin \
   --allow-path package.json --allow-path pnpm-lock.yaml \
-  /absolute/path/to/project ~/.config/vuelta/config.yaml
+  --config ~/.config/vuelta/config.yaml
 ```
 
 For a Docker stack, additionally pass `--docker-file` and `--runtime-image`
@@ -114,15 +118,31 @@ mock endpoints and retain the strict proxy for the actual package registries.
 Validate the configuration before any update:
 
 ```bash
-app/bin/vuelta-darwin-arm64 config validate ~/.config/vuelta/config.yaml
-app/bin/vuelta-darwin-arm64 run --dry-run ~/.config/vuelta/config.yaml
-app/bin/vuelta-darwin-arm64 run --project api-service ~/.config/vuelta/config.yaml
-app/bin/vuelta-darwin-arm64 scan --project api-service ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 config validate \
+  --config ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 scan --project api-service \
+  --config ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 update --dry-run SNAPSHOT_ID \
+  --config ~/.config/vuelta/config.yaml
 ```
 
-Use the Linux binary on Linux. `--dry-run` still creates and removes a
-sandbox; it never commits, pushes, or creates a deploy candidate. A normal
-run uses the configured review branch by default.
+Use the Linux binary on Linux. `scan` is read-only. `update --dry-run` still
+creates and removes a sandbox, but never commits, pushes, or creates a deploy
+candidate. A durable update requires an interactive confirmation or `--yes`.
+
+To exercise the external automation path, use deterministic fixtures or a
+reviewed non-production config:
+
+```bash
+app/bin/vuelta-scheduler-darwin-arm64 \
+  --vuelta app/bin/vuelta-darwin-arm64 \
+  --config ~/.config/vuelta/config.yaml \
+  --failure-policy continue --findings-policy report
+```
+
+The scheduler emits one aggregate JSON document on stdout and child plans and
+diagnostics on stderr. It parses only versioned JSON envelopes, updates one
+snapshot per process, and returns non-zero for aggregated scan/update failures.
 
 ## Refreshing image pins
 
