@@ -1,6 +1,6 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-16
 area:
@@ -15,9 +15,12 @@ source:
   kind: observation
 ---
 
+**Commits:**
+- app `f54e5df` — "fix: harden egress proxy"
+
 # Harden Egress Proxy
 
-**Status:** todo, not started  
+**Status:** done
 **Finding:** F5-MED-010
 
 ## Goal
@@ -37,11 +40,11 @@ CONNECT сохраняет caller-provided port, hostname allowlist разреш
 
 ## Definition Of Done
 
-- [ ] Unexpected port/subdomain/private resolution fail closed.
-- [ ] CONNECT/HTTP paths имеют bounded time.
-- [ ] Client disconnect/cancellation не оставляет goroutine/connection.
-- [ ] Proxy container соответствует app container hardening baseline.
-- [ ] Registry operations продолжают работать только через declared endpoints.
+- [x] Unexpected port/subdomain/private resolution fail closed.
+- [x] CONNECT/HTTP paths имеют bounded time.
+- [x] Client disconnect/cancellation не оставляет goroutine/connection.
+- [x] Proxy container соответствует app container hardening baseline.
+- [x] Registry operations продолжают работать только через declared endpoints.
 
 ## Regression Tests
 
@@ -56,3 +59,5 @@ Connection/byte caps и расширенная DNS rebinding policy вынесе
 ## Traceability
 
 `16-07-26-app-harden-egress-proxy` → F5-MED-010 → `proxy.connect/forwardHTTP/allowed` → port/address/resource tests.
+
+[Short summary](../short/16-07-26-app-harden-egress-proxy.md)

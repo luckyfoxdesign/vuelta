@@ -18,7 +18,7 @@
 - todo · 16-07-26-app-local-tool-approved-roots — «Local Tool Approved Install Roots (Optional)»
 
 ### app/compose.yml
-- todo · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
+- done · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
 - todo · 16-07-26-app-pin-lint-image-digest — «Pin Lint Image Digest»
 
 ### app/config.example.yaml
@@ -43,30 +43,25 @@
 - wip · SECURITY_AUDIT_FABLE5 — «Инструкция для безопасной проверки CLI-проекта с Fable 5»
 
 ### app/egress/main.go
+- done · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
 - todo · 16-07-26-app-egress-proxy-extended-limits — «Egress Proxy Extended Limits (Optional)»
-- todo · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
 
 ### app/internal
 - wip · SECURITY_AUDIT_FABLE5 — «Инструкция для безопасной проверки CLI-проекта с Fable 5»
 
 ### app/internal/autofix/autofix.go
-- todo · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 
 ### app/internal/config/config.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
-- todo · 16-07-26-app-constrain-github-token-destination — «Constrain GitHub Token Destination»
-- todo · 16-07-26-app-enforce-compose-test-policy — «Enforce Compose Test Policy On The Executed Model»
 - todo · 16-07-26-app-notification-secrets-extended-policy — «Notification Secrets Extended Policy (Optional)»
 - todo · 16-07-26-app-protect-notification-secrets — «Protect Notification Secrets»
 
-### app/internal/configinit/init.go
-- todo · 16-07-26-app-fix-changed-path-allowlist — «Fix Changed Path Allowlist Semantics»
-
 ### app/internal/deployworker/compose.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+- done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - todo · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity (Optional)»
-- todo · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 
 ### app/internal/deployworker/tag.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
@@ -78,16 +73,15 @@
 ### app/internal/deployworker/worker.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
 
-### app/internal/egress/egress.go
-- todo · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
-- todo · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
+### app/internal/dockerexec/dockerexec.go
+- done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 
-### app/internal/githubalerts/githubalerts.go
-- todo · 16-07-26-app-constrain-github-token-destination — «Constrain GitHub Token Destination»
+### app/internal/egress/egress.go
+- done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- done · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
 
 ### app/internal/gitops/gitops.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
-- todo · 16-07-26-app-fix-changed-path-allowlist — «Fix Changed Path Allowlist Semantics»
 - todo · 16-07-26-app-harden-git-process-boundary — «Harden Git Process Boundary»
 
 ### app/internal/localupdate/localupdate.go
@@ -118,22 +112,21 @@
 
 ### app/internal/testrunner/testrunner.go
 - done · 13-07-26-app-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
-- todo · 16-07-26-app-enforce-compose-test-policy — «Enforce Compose Test Policy On The Executed Model»
-- todo · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 
 ### app/internal/testrunner/testrunner_test.go
 - done · 13-07-26-app-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
 
 ### app/internal/updater/updater.go
 - done · 13-07-26-app-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
+- done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - todo · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity (Optional)»
-- todo · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 
 ### app/internal/updater/updater_stacks.go
 - done · 13-07-26-app-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
 
 ### app/internal/vulnscan/vulnscan.go
-- todo · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
