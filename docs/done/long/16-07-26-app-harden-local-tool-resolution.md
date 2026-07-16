@@ -1,11 +1,12 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-16
 area:
   - security
 related_code:
+  - app/internal/localexec/localexec.go
   - app/internal/localupdate/localupdate.go
   - app/cmd/vuelta/scan.go
 related_docs:
@@ -14,9 +15,12 @@ source:
   kind: observation
 ---
 
+**Commits:**
+- app `3c83346` — "fix: harden local tool execution"
+
 # Harden Local Tool Resolution
 
-**Status:** todo, not started  
+**Status:** done
 **Finding:** F5-HIGH-005
 
 ## Goal
@@ -37,10 +41,10 @@ source:
 
 ## Definition Of Done
 
-- [ ] Binary из project или group/world-writable binary отклоняется.
-- [ ] Binary исполняется по canonical absolute path.
-- [ ] Child не получает caller PATH, credentials, proxies и tool-specific config variables.
-- [ ] Local mode остаётся явным и не становится fallback для registered workspace.
+- [x] Binary из project или group/world-writable binary отклоняется.
+- [x] Binary исполняется по canonical absolute path.
+- [x] Child не получает caller PATH, credentials, proxies и tool-specific config variables.
+- [x] Local mode остаётся явным и не становится fallback для registered workspace.
 
 ## Regression Tests
 
@@ -55,3 +59,5 @@ Approved absolute install roots по ОС и проверка symlink chain/pare
 ## Traceability
 
 `16-07-26-app-harden-local-tool-resolution` → F5-HIGH-005 → `Service.systemBinary/cleanEnvironment/localScannerCommand` → provenance/environment tests.
+
+[Short summary](../short/16-07-26-app-harden-local-tool-resolution.md)
