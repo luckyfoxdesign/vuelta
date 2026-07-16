@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-07-16
 area:
@@ -14,9 +14,12 @@ source:
   kind: observation
 ---
 
+**Commits:**
+- app `2a30fed` — "fix: enforce validated compose test model"
+
 # Enforce Compose Test Policy On The Executed Model
 
-**Status:** todo, not started  
+**Status:** done
 **Finding:** F5-CRIT-002
 
 ## Goal
@@ -37,11 +40,11 @@ Policy декодирует partial raw YAML, игнорирует неизве�
 
 ## Definition Of Done
 
-- [ ] Repository-controlled test profile не может инициировать Docker build.
-- [ ] Unknown/interpolated Compose fields fail closed.
-- [ ] Исполняемый файл является сериализацией проверенной модели, а не исходным YAML.
-- [ ] Runtime service остаётся non-root, resource-limited, internal-network-only и без host/socket access.
-- [ ] Policy errors не раскрывают environment values.
+- [x] Repository-controlled test profile не может инициировать Docker build.
+- [x] Unknown/interpolated Compose fields fail closed.
+- [x] Исполняемый файл является сериализацией проверенной модели, а не исходным YAML.
+- [x] Runtime service остаётся non-root, resource-limited, internal-network-only и без host/socket access.
+- [x] Policy errors не раскрывают environment values.
 
 ## Regression Tests
 
@@ -52,3 +55,11 @@ Policy декодирует partial raw YAML, игнорирует неизве�
 ## Traceability
 
 `16-07-26-app-enforce-compose-test-policy` → F5-CRIT-002 → `testrunner.Run/checkPolicy/checkBuildContext` → fail-closed Compose fixture suite.
+
+## Verification
+
+- `docker compose run --rm test`
+- `docker compose run --rm race`
+- `docker compose run --rm lint`
+
+[Short summary](../short/16-07-26-app-enforce-compose-test-policy.md)
