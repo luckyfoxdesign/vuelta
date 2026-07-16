@@ -3,6 +3,7 @@
 # Code → Tasks Index
 
 ### app/cmd/vuelta
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 - wip · SECURITY_AUDIT_FABLE5 — «Инструкция для безопасной проверки CLI-проекта с Fable 5»
 
@@ -52,6 +53,7 @@
 
 ### app/internal/autofix/autofix.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/config/config.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
@@ -66,6 +68,7 @@
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - todo · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity (Optional)»
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/deployworker/tag.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
@@ -77,12 +80,16 @@
 ### app/internal/deployworker/worker.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
 
+### app/internal/dockerexec
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
+
 ### app/internal/dockerexec/dockerexec.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 
 ### app/internal/egress/egress.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - done · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/gitexec
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
@@ -108,11 +115,13 @@
 
 ### app/internal/pipeline/pipeline.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/sandbox/sandbox.go
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/internal/scanner/scanner.go
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/internal/tasks/tasks.go
@@ -123,6 +132,7 @@
 ### app/internal/testrunner/testrunner.go
 - done · 13-07-26-app-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/testrunner/testrunner_test.go
 - done · 13-07-26-app-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
@@ -131,12 +141,17 @@
 - done · 13-07-26-app-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - todo · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity (Optional)»
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
+
+### app/internal/updater/updater_docker_image.go
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/updater/updater_stacks.go
 - done · 13-07-26-app-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
 
 ### app/internal/vulnscan/vulnscan.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/src/...
