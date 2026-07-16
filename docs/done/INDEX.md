@@ -3,6 +3,7 @@
 
 ## app
 - 2026-07-16 · [Bound sandbox archive extraction](short/16-07-26-app-bound-sandbox-extraction.md)
+- 2026-07-16 · [Bound subprocess output](short/16-07-26-app-bound-subprocess-output.md)
 - 2026-07-15 · [CLI parser and help foundation](short/15-07-26-app-cli-ux-redesign-a-parser.md)
 - 2026-07-15 · [Project and config commands](short/15-07-26-app-cli-ux-redesign-b-project-config.md)
 - 2026-07-15 · [Unified scan and format-2 snapshots](short/15-07-26-app-cli-ux-redesign-c-scan-snapshots.md)

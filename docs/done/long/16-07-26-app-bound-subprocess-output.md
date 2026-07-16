@@ -1,6 +1,9 @@
+**Commits:**
+- app `f2b140a` — "fix: bound subprocess output"
+
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-16
 area:
@@ -19,7 +22,8 @@ source:
 
 # Bound Subprocess Output
 
-**Status:** todo, not started  
+**Status:** done
+**Last checked:** 2026-07-16
 **Finding:** F5-MED-008
 
 ## Goal
@@ -28,7 +32,7 @@ source:
 
 ## Context
 
-Test runner, local manager, Docker scanners/updaters и scheduler используют unbounded `bytes.Buffer`, `CombinedOutput` или `Output`. Container memory limits не ограничивают память host CLI.
+Test runner, local manager, Docker scanners/updaters и scheduler использовали unbounded `bytes.Buffer`, `CombinedOutput` или `Output`. Container memory limits не ограничивают память host CLI.
 
 ## Implementation Steps
 
@@ -40,18 +44,25 @@ Test runner, local manager, Docker scanners/updaters и scheduler использ
 
 ## Definition Of Done
 
-- [ ] Ни один untrusted child output sink не растёт без hard byte limit.
-- [ ] Limit применяется во время stream, а не после полного чтения.
-- [ ] Timeout/cap корректно завершает process tree/daemon operation по документированной policy.
-- [ ] Diagnostic tail bounded и явно помечен как truncated.
-- [ ] Sensitive output не попадает в logs/notifications.
+- [x] Ни один untrusted child output sink не растёт без hard byte limit.
+- [x] Limit применяется во время stream, а не после полного чтения.
+- [x] Timeout/cap корректно завершает process tree/daemon operation по документированной policy.
+- [x] Diagnostic tail bounded и явно помечен как truncated.
+- [x] Sensitive output не попадает в logs/notifications.
 
 ## Regression Tests
 
-- In-memory fake process пишет больше cap: retained bytes bounded, marker deterministic.
-- Одновременные stdout/stderr и cancellation не deadlock/leak.
-- Малый нормальный output сохраняется без изменения.
+- [x] In-memory fake process пишет больше cap: retained bytes bounded, marker deterministic.
+- [x] Одновременные stdout/stderr и cancellation не deadlock/leak.
+- [x] Малый нормальный output сохраняется без изменения.
+
+## Verification
+
+- `docker compose run --rm lint`
+- `docker compose run --rm test`
 
 ## Traceability
 
 `16-07-26-app-bound-subprocess-output` → F5-MED-008 → test/local/Docker/scheduler runners → capped stream tests.
+
+[Short summary](../short/16-07-26-app-bound-subprocess-output.md)
