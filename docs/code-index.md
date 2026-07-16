@@ -3,6 +3,7 @@
 # Code → Tasks Index
 
 ### app/cmd/vuelta
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 - wip · SECURITY_AUDIT_FABLE5 — «Инструкция для безопасной проверки CLI-проекта с Fable 5»
 
 ### app/cmd/vuelta-scheduler
@@ -58,6 +59,9 @@
 - todo · 16-07-26-app-notification-secrets-extended-policy — «Notification Secrets Extended Policy (Optional)»
 - todo · 16-07-26-app-protect-notification-secrets — «Protect Notification Secrets»
 
+### app/internal/configinit/init.go
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
+
 ### app/internal/deployworker/compose.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
@@ -65,7 +69,7 @@
 
 ### app/internal/deployworker/tag.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
-- todo · 16-07-26-app-harden-git-process-boundary — «Harden Git Process Boundary»
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/internal/deployworker/verify.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
@@ -80,9 +84,15 @@
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - done · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
 
+### app/internal/gitexec
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
+
+### app/internal/githubalerts/githubalerts.go
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
+
 ### app/internal/gitops/gitops.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
-- todo · 16-07-26-app-harden-git-process-boundary — «Harden Git Process Boundary»
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/internal/localupdate/localupdate.go
 - todo · 16-07-26-app-harden-local-tool-resolution — «Harden Local Tool Resolution»
@@ -100,15 +110,15 @@
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
 
 ### app/internal/sandbox/sandbox.go
-- todo · 16-07-26-app-harden-git-process-boundary — «Harden Git Process Boundary»
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/internal/scanner/scanner.go
-- todo · 16-07-26-app-harden-git-process-boundary — «Harden Git Process Boundary»
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/internal/tasks/tasks.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
-- todo · 16-07-26-app-harden-git-process-boundary — «Harden Git Process Boundary»
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/internal/testrunner/testrunner.go
 - done · 13-07-26-app-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
@@ -127,6 +137,7 @@
 
 ### app/internal/vulnscan/vulnscan.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
 ### app/src/...
 - todo · 00-00-00-app-example-task — «Example Task»
