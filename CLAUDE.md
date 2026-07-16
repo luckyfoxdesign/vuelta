@@ -1,8 +1,8 @@
-# [project-name] Workspace
+# Vuelta Workspace
 
-This repo stores shared LLM context, task docs, and product docs for `[project-name]`.
+This repo stores shared LLM context, task docs, and product docs for `vuelta`.
 
-Code repos (`app/`, `landing/`, `nginx/`) are separate git repos and are ignored by the workspace repo. This workspace is local-only and is not deployed.
+Code repos (`app/`, `landing/`) are separate git repos and are ignored by the workspace repo. This workspace is local-only and is not deployed. Production routing/TLS for `vuelta.luckyfox.design` is handled by the external `dev/traefik-apps` project.
 
 ## Source Of Truth
 
@@ -15,7 +15,6 @@ Code repos (`app/`, `landing/`, `nginx/`) are separate git repos and are ignored
 | Local development | `docs/runbook-local.md` |
 | App context | `app/CLAUDE.md`, `app/AGENTS.md` |
 | Landing context | `landing/CLAUDE.md`, `landing/AGENTS.md` |
-| Nginx context | `nginx/CLAUDE.md`, `nginx/AGENTS.md` |
 | Completed tasks | `docs/done/short/` |
 
 ## Rules
@@ -35,7 +34,6 @@ Always search code with an explicit repo path:
 ```text
 Grep("pattern", path: "app")
 Grep("pattern", path: "landing")
-Grep("pattern", path: "nginx")
 ```
 
 ## Local Permissions
@@ -50,6 +48,8 @@ Grep("pattern", path: "nginx")
 - Before deploy: run pre-deploy checks from `docs/runbook-prod.md` and review the outgoing diff for secrets and debug leftovers.
 - On the server: inspect before modifying; do not touch firewall, sshd, TLS, or server `.env` unless the task explicitly asks.
 - Full policy: `AGENTS.md` → Security.
+
+For Go repositories, follow `AGENTS.md` → Go Code Quality and the repo-local Docker commands; do not use host-installed Go tooling.
 
 ## SSH
 

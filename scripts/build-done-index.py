@@ -10,8 +10,8 @@ DOCS_ROOT = Path(__file__).parent.parent / "docs"
 SHORT_DIR = DOCS_ROOT / "done" / "short"
 INDEX_PATH = DOCS_ROOT / "done" / "INDEX.md"
 
-KNOWN_PROJECTS = {"app", "landing", "nginx", "workspace", "cross"}
-PROJECT_ORDER = ["app", "landing", "nginx", "workspace", "cross"]
+KNOWN_PROJECTS = {"app", "landing", "workspace", "cross"}
+PROJECT_ORDER = ["app", "landing", "workspace", "cross"]
 
 DATE_PREFIX_RE = re.compile(r"^(\d{2})-(\d{2})-(\d{2})-(.+)$")
 

@@ -32,7 +32,7 @@ VALID_TYPES = {
     "research",
 }
 VALID_STATUSES = {"todo", "wip", "done", "draft", "blocked"}
-VALID_PROJECTS = {"app", "landing", "nginx", "workspace", "cross"}
+VALID_PROJECTS = {"app", "landing", "workspace", "cross"}
 
 TYPES_REQUIRING_PROJECT = {"task", "bug"}
 

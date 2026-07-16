@@ -1,16 +1,17 @@
-# LLM Settings Workspace Template
+# Vuelta Workspace
 
-Template for a local LLM-friendly workspace that keeps product docs, task flow, and shared agent context separate from code repos.
+This repo stores shared LLM context, task docs, and product docs for `vuelta` — a local automation tool that keeps dependencies across git repos updated, tested in Docker, and committed/pushed, with a future web version and landing page.
 
-Code repos live as independent git repos inside this workspace, for example:
+Code repos live as independent git repos inside this workspace:
 
 ```text
-dev/[project-name]/
-├── app/
-├── landing/
-├── nginx/
+dev/vuelta/
+├── app/          # core tool (CLI/daemon, later a web version)
+├── landing/       # landing page at vuelta.luckyfox.design
 └── docs/
 ```
+
+Production routing/TLS for `vuelta.luckyfox.design` is handled by the external `dev/traefik-apps` project, not by a repo in this workspace.
 
 This workspace repo is not deployed. It exists to organize context, tasks, docs, and repeatable agent workflows.
 
@@ -18,7 +19,7 @@ This workspace repo is not deployed. It exists to organize context, tasks, docs,
 
 After cloning:
 
-1. Replace `[project-name]` placeholders in root docs.
+1. Root docs already use the `vuelta` name; update them if the project is renamed again.
 2. Run:
 
 ```bash

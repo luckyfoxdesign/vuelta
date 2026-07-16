@@ -1,10 +1,12 @@
-# [project-name] Workspace — Codex Instructions
+# Vuelta Workspace — Codex Instructions
 
-`dev/[project-name]/` is a workspace repo for LLM context, tasks, and docs. Code lives in separate git repos: `app/`, `landing/`, `nginx/`.
+`dev/vuelta/` is a workspace repo for LLM context, tasks, and docs. Code lives in separate git repos: `app/`, `landing/`.
 
-Always search code with an explicit repo path (`app`, `landing`, `nginx`), because workspace `.gitignore` excludes code repos.
+Always search code with an explicit repo path (`app`, `landing`), because workspace `.gitignore` excludes code repos.
 
-Use repo-prefixed paths in tasks: `app/src/...`, `landing/src/...`, `nginx/conf/...`.
+Use repo-prefixed paths in tasks: `app/src/...`, `landing/src/...`.
+
+Production routing/TLS for `vuelta.luckyfox.design` is handled by the external `dev/traefik-apps` project, not by a repo in this workspace.
 
 ## Local Permissions
 
@@ -30,9 +32,16 @@ Server and deploy security:
 
 - SSH sessions start read-only: inspect state (`ps`, `logs`, `git log`) before changing anything on the server.
 - Do not touch firewall, `sshd_config`, TLS certs, user accounts, or server `.env` unless the task explicitly asks.
-- Never weaken nginx security config (HTTPS redirects, security headers, rate limits) as a side effect of another change.
+- Never weaken reverse-proxy security config (HTTPS redirects, security headers, rate limits) in `dev/traefik-apps` or app-level Traefik labels as a side effect of another change.
 - Before deploy, verify the change in a production-like environment: pre-deploy checks in `docs/runbook-prod.md`.
 - Before deploy, review the outgoing diff for secrets and debug leftovers.
+
+## Go Code Quality
+
+For Go repositories, follow Go Code Review Comments, Effective Go, and the Google Go Style Guide. Repo-local instructions define Docker commands and may be stricter.
+
+- Use `gofmt` (`goimports` if configured), small concrete APIs, consumer-side interfaces only for real boundaries, first-parameter `context.Context`, error wrapping, and no `panic` for ordinary failures. Every goroutine needs an owner, bounded lifetime, cancellation, and error handling.
+- Document exported APIs and invariants; test behavior, failures, edge cases, cancellation, and concurrent code with the race detector when feasible. Use Docker—not host Go tooling—for configured `gofmt`, `go vet`, tests, race tests, and Staticcheck; report all checks and unsuppressed failures.
 
 <a id="start-task-equivalent"></a>
 
@@ -48,7 +57,7 @@ When the user asks to start a task:
    - workspace `PROJECT_MAP.md`
    - workspace `CLAUDE.md`
    - `docs/wip/<filename>`
-   - for `project: app|landing|nginx`: `<repo>/PROJECT_MAP.md` and `<repo>/CLAUDE.md` if present
+   - for `project: app|landing`: `<repo>/PROJECT_MAP.md` and `<repo>/CLAUDE.md` if present
    - for `project: cross`: repo-local maps for every repo in `projects`
 6. Show a short 3-7 step plan and wait for user confirmation before implementation.
 7. Implement according to the plan and repo-local `AGENTS.md`.
@@ -66,7 +75,7 @@ When the user asks to complete a task:
    - `docs/done/short/<filename>`
 3. Read the task file from `docs/wip/`.
 4. Determine affected repos from frontmatter:
-   - `project: app|landing|nginx` -> one repo
+   - `project: app|landing` -> one repo
    - `project: workspace` -> workspace docs only
    - `project: cross` -> repos from `projects`
 5. For each affected code repo:
@@ -80,7 +89,7 @@ When the user asks to complete a task:
 ```markdown
 **Commits:**
 - app `abc1234` — "feat: description"
-- nginx `def5678` — "feat: description"
+- landing `def5678` — "feat: description"
 ```
 
    Always use a list, even for one commit. For `project: workspace`, add a placeholder and fill it after the workspace docs commit.
@@ -117,4 +126,4 @@ Host-side helpers (run on the host, not in Docker; `docs/` is not copied into co
 
 ## LLM Memory
 
-Auto-memory is keyed to the workspace path `dev/[project-name]/`. When writing a new memory fact, tag which repo it belongs to (`app`, `landing`, `nginx`, `workspace`) unless the fact is workspace-wide.
+Auto-memory is keyed to the workspace path `dev/vuelta/`. When writing a new memory fact, tag which repo it belongs to (`app`, `landing`, `workspace`) unless the fact is workspace-wide.

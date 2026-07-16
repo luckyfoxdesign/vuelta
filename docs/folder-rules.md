@@ -1,6 +1,6 @@
 # Docs Rules
 
-`docs/` is workspace-level product documentation for all repos. Code repos (`app/`, `landing/`, `nginx`) do not keep their own product backlog.
+`docs/` is workspace-level product documentation for all repos. Code repos (`app/`, `landing/`) do not keep their own product backlog.
 
 `docs/wip/` is local and gitignored.
 
@@ -86,7 +86,6 @@ Task filename format: `dd-mm-yy-<project>-<slug>.md`.
 |---|---|---|
 | app | `dd-mm-yy-app-...` | `project: app` |
 | landing | `dd-mm-yy-landing-...` | `project: landing` |
-| nginx | `dd-mm-yy-nginx-...` | `project: nginx` |
 | workspace | `dd-mm-yy-workspace-...` | `project: workspace` |
 | cross-repo | `dd-mm-yy-cross-<a>-<b>-...` | `project: cross`, `projects: [...]` |
 
@@ -113,7 +112,7 @@ Always use a list:
 ```markdown
 **Commits:**
 - app `abc1234` — "feat: description"
-- nginx `def5678` — "fix: description"
+- landing `def5678` — "fix: description"
 ```
 
 Short summary format:
@@ -160,7 +159,7 @@ status: todo
 project: cross
 projects:
   - app
-  - nginx
+  - landing
 created: 2026-05-16
 ---
 ```
@@ -185,7 +184,7 @@ Allowed `type`: `task`, `bug`, `idea`, `vision`, `architecture`, `decision`, `do
 
 Allowed `status`: `todo`, `wip`, `done`, `draft`, `blocked`.
 
-Allowed `project`: `app`, `landing`, `nginx`, `workspace`, `cross`.
+Allowed `project`: `app`, `landing`, `workspace`, `cross`.
 
 Optional fields:
 

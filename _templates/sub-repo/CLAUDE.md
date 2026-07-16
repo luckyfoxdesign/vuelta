@@ -41,6 +41,8 @@ docker compose run --rm lint
 docker compose run --rm test
 ```
 
+For Go repositories, the repo-local `AGENTS.md` records the exact Docker verification commands. Follow workspace `../AGENTS.md` → Go Code Quality; do not use host-installed Go tooling.
+
 ## Deploy
 
 <!-- Describe deploy process or reference ../docs/runbook-prod.md. -->

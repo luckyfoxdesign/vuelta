@@ -57,6 +57,20 @@ Use the full algorithm in workspace `../AGENTS.md`.
 
 <!-- Add lint/format commands here. -->
 
+### Go
+
+When this repository contains Go code, follow workspace `../AGENTS.md` → Go Code Quality. Record the exact Docker commands here. They must run the configured equivalents of:
+
+```bash
+gofmt
+go vet ./...
+go test ./...
+go test -race ./... # for concurrent code, when feasible
+staticcheck ./...   # when configured
+```
+
+Do not run Go tooling on the host. Use `goimports` when configured. Keep any extra lint rules narrowly justified; do not enable a broad linter rule set without reviewing false positives and overlap.
+
 ## Dependencies
 
 Use current stable dependency versions. When adding or updating a dependency:

@@ -3,7 +3,9 @@
 <!-- TEMPLATE: fill placeholders for your project and delete this comment.
      This is an operational deploy/incident reference. Commands should be copy-pasteable. -->
 
-Operational reference for deploying `[project-name]`.
+Operational reference for deploying `vuelta`.
+
+Production routing/TLS for `vuelta.luckyfox.design` is provided by the external `dev/traefik-apps` project; the app connects to its shared network via Docker Compose/Traefik labels rather than running its own nginx.
 
 All commands run on `[your-server-alias]` as `[user]`. VPS project path: `[~/project-path]`.
 
@@ -36,7 +38,7 @@ Agent rules on the server: start read-only (`ps`, `logs`, `git log`); do not cha
      - ssh: key-only auth, root login disabled
      - fail2ban on sshd
      - TLS: certbot auto-renew (systemd timer)
-     - docker: no containers with published ports besides nginx -->
+     - docker: no containers with published ports besides those routed through `dev/traefik-apps` -->
 
 | Control | Status / How to verify |
 |---|---|
