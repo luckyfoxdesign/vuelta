@@ -70,17 +70,27 @@ app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
   --config ~/.config/vuelta/config.yaml
 ```
 
-When detection finds more than one supported stack, package manager, Compose
-file, or test service, select the value explicitly. Existing configs are never
-overwritten by init; full replacement requires `config init --replace` plus a
-reviewed confirmation. For scripts and CI, pass all values that cannot be
-uniquely detected instead of relying on prompts:
+Verification detection reads only declarative root-level Compose and package
+metadata; it never executes project code. It proposes bounded `test`, `lint`,
+`typecheck`, `check`, and `build` candidates only. Dev, start, preview, watch,
+interactive, shell-string, and inherited scalar Compose commands are not
+verification candidates. With no reliable candidate, the project is
+registered as `scan_only`: scans remain read-only, while `update` and
+`update --dry-run` fail closed before sandbox creation.
+
+When detection finds more than one supported stack, package manager, or
+verification candidate, select values explicitly. Repeat `--verification` for
+a multi-step profile, or pass `--scan-only` deliberately. Existing configs are
+never overwritten by init; full replacement requires `config init --replace`
+plus a reviewed confirmation. For scripts and CI, pass all values that cannot
+be uniquely detected instead of relying on prompts:
 
 ```bash
 app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
   --name api-service --no-input --yes \
   --stack node --package-manager pnpm \
-  --compose-file compose.yml --test-service test \
+  --verification test-compose-test \
+  --verification build-compose-build \
   --branch main --remote origin \
   --allow-path package.json --allow-path pnpm-lock.yaml \
   --config ~/.config/vuelta/config.yaml
@@ -89,7 +99,10 @@ app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
 For a Docker stack, additionally pass `--docker-file` and `--runtime-image`
 when they cannot be uniquely detected. Each runtime image must be an immutable
 `@sha256:` reference. The wizard rejects Compose, Dockerfile, and allowlist
-paths that escape the selected project. It uses safe defaults for the pinned
+paths that escape the selected project. Before saving a ready profile it also
+checks that every selected service exists and passes the strict Compose
+policy. Each step stores explicit argv, a positive timeout, required/optional
+status, and explicit success exit codes. It uses safe defaults for the pinned
 scanner/update images and egress policy; no notification destination or token
 is populated.
 
@@ -125,6 +138,11 @@ app/bin/vuelta-darwin-arm64 scan --project api-service \
 app/bin/vuelta-darwin-arm64 update --dry-run SNAPSHOT_ID \
   --config ~/.config/vuelta/config.yaml
 ```
+
+`config validate`, scan output, and update confirmation print the verification
+plan. Snapshot format 4 binds the update to the exact profile identity;
+changing a command, timeout, success code, service, or step requires a new
+scan.
 
 Use the Linux binary on Linux. `scan` is read-only. `update --dry-run` still
 creates and removes a sandbox, but never commits, pushes, or creates a deploy
