@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-17 · [Minimal allowlisted scanner input contexts](short/17-07-26-app-minimal-scan-input-contexts.md)
 - 2026-07-16 · [Bound sandbox archive extraction](short/16-07-26-app-bound-sandbox-extraction.md)
 - 2026-07-16 · [Bound subprocess output](short/16-07-26-app-bound-subprocess-output.md)
 - 2026-07-16 · [Constrain GitHub token destination](short/16-07-26-app-constrain-github-token-destination.md)
