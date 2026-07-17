@@ -54,6 +54,77 @@ if desired:
 docker compose stop egress-proxy
 ```
 
+## Toolchain profiles and scanner images
+
+Registered Node and Python workspaces can use the versioned
+`update.toolchain_profiles` catalog. A profile binds one exact scanner image,
+runtime, package-manager and scanner version, Docker platform, numeric non-root
+user, supported lock formats, and implemented gates. Vuelta reads only
+`package.json` plus the selected lock, or `pyproject.toml` plus the selected
+lock, and resolves exactly one compatible profile before calling Docker.
+Unsupported and ambiguous constraints fail as `toolchain_incompatible`.
+
+The supported catalog is operator-owned because image digests differ by
+release and platform. Keep active entries for every intentionally supported
+runtime family (for example Node 20, 22, and 24) and manager/lock combination.
+Use `workspaces[].toolchain_profile` only as a reviewed exact override; it does
+not bypass runtime, manager, lock, platform, or capability checks. The selected
+profile and its complete hash are stored in snapshot format 5 and re-resolved
+before update.
+
+Release inputs live under `app/scanner-images/`. Build tools into the image at
+exact versions, publish `linux/amd64` and `linux/arm64`, resolve the registry
+digest, and then add the profile to the catalog. Live scans invoke `ncu`,
+`pnpm`, Poetry, uv, or pip directly. Runtime `npx`, `bunx`, Corepack downloads,
+and `pip install` are not used by profile-based scans or updates.
+
+## Real-engine acceptance matrix
+
+The real-engine suite is deliberately excluded from deterministic unit tests.
+It is manual/networked (or scheduled), uses the production binary, exact
+released profile images, the real internal egress proxy/network, and bounded
+12-minute case timeouts. It categorizes failures as `infrastructure`,
+`compatibility`, `scanner`, `parsing`, or `security`.
+
+Create a reviewed matrix from `app/acceptance/matrix.example.yaml`. Include one
+case for every supported runtime, package manager, lock format, and platform.
+The fixture must contain at least one outdated dependency so scan creates a
+snapshot. Set `min_release_age_days` to a positive value only when that exact
+tool version implements the gate; otherwise use zero and keep the profile
+capability false. Do not place credentials or private registry configuration
+in the matrix or fixture.
+
+On Docker Desktop macOS, point the harness at the approved Desktop socket if
+the default path is unavailable:
+
+```bash
+cd app
+export VUELTA_DOCKER_SOCKET=/absolute/approved/docker.sock
+scripts/real-engine-acceptance.sh /absolute/path/to/matrix.yaml
+```
+
+On Linux Docker Engine the default `/var/run/docker.sock` normally applies:
+
+```bash
+cd app
+scripts/real-engine-acceptance.sh /absolute/path/to/matrix.yaml
+```
+
+The harness creates temporary Git fixtures on a path mounted identically into
+the test container and host daemon, starts only the checked-in egress proxy,
+and runs `config validate → scan --only packages → snapshot load → update
+--dry-run`. It verifies the profile/input identity, clean live worktree, an
+ignored secret-like sentinel, and scanner/sandbox cleanup. It never reads
+developer registry or cloud credentials; image pulls must be public or
+pre-provisioned through the isolated Docker configuration.
+
+As of the last Docker Desktop macOS arm64 run, `node/pnpm`, `node/npm`, and
+`python/poetry`/`python/uv` pass the matrix end to end (scan and
+`update --dry-run`). `node/bun` and `python/pip-tools` have confirmed,
+unresolved scanning gaps — see
+`docs/backlog/todo/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md` — and
+should stay out of a matrix run until fixed.
+
 ## Configuration and fixtures
 
 Create an empty protected config, then add each project explicitly. Project
@@ -89,6 +160,7 @@ be uniquely detected instead of relying on prompts:
 app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
   --name api-service --no-input --yes \
   --stack node --package-manager pnpm \
+  --toolchain-profile node22-pnpm9-arm64 --platform linux/arm64 \
   --verification test-compose-test \
   --verification build-compose-build \
   --branch main --remote origin \
@@ -140,9 +212,10 @@ app/bin/vuelta-darwin-arm64 update --dry-run SNAPSHOT_ID \
 ```
 
 `config validate`, scan output, and update confirmation print the verification
-plan. Snapshot format 4 binds the update to the exact profile identity;
-changing a command, timeout, success code, service, or step requires a new
-scan.
+and toolchain plans. Snapshot format 5 binds the update to the exact
+verification and toolchain profile identities; changing a command, timeout,
+success code, service, runtime, tool, image, platform, capability, or step
+requires a new scan.
 
 Use the Linux binary on Linux. `scan` is read-only. `update --dry-run` still
 creates and removes a sandbox, but never commits, pushes, or creates a deploy
