@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-18 · [Stabilize the Local Vuelta Flow Against `dev/donutsvg`](short/18-07-26-app-donutsvg-local-smoke-fixes.md)
 - 2026-07-17 · [Minimal allowlisted scanner input contexts](short/17-07-26-app-minimal-scan-input-contexts.md)
 - 2026-07-17 · [Fix node/bun and python/pip-tools scan gaps](short/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md)
 - 2026-07-17 · [Add Explicit Project Verification Profiles](short/17-07-26-app-project-verification-profiles.md)
