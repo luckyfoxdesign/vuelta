@@ -9,6 +9,7 @@
 - 2026-07-16 · [Bound sandbox archive extraction](short/16-07-26-app-bound-sandbox-extraction.md)
 - 2026-07-16 · [Bound subprocess output](short/16-07-26-app-bound-subprocess-output.md)
 - 2026-07-16 · [Constrain GitHub token destination](short/16-07-26-app-constrain-github-token-destination.md)
+- 2026-07-16 · [Docker Context And Daemon Identity](short/16-07-26-app-docker-context-identity.md)
 - 2026-07-16 · [Enforce Compose Test Policy On The Executed Model](short/16-07-26-app-enforce-compose-test-policy.md)
 - 2026-07-16 · [Fix Changed Path Allowlist Semantics](short/16-07-26-app-fix-changed-path-allowlist.md)
 - 2026-07-16 · [Harden Docker Command Boundary](short/16-07-26-app-harden-docker-command-boundary.md)

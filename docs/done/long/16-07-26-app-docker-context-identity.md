@@ -1,13 +1,17 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-16
 area:
   - security
 related_code:
-  - app/internal/updater/updater.go
+  - app/internal/dockerexec/dockerexec.go
+  - app/internal/dockerexec/endpoint_unix.go
+  - app/internal/config/config.go
+  - app/cmd/vuelta/docker.go
   - app/internal/deployworker/compose.go
+  - app/acceptance/realengine_test.go
 related_docs:
   - docs/wip/SECURITY_AUDIT_FABLE5.md
   - docs/done/long/16-07-26-app-harden-docker-command-boundary.md
@@ -16,9 +20,12 @@ source:
   kind: observation
 ---
 
+**Commits:**
+- app `672c4a8` — "fix: bind docker commands to trusted endpoint"
+
 # Docker Context And Daemon Identity
 
-**Status:** todo, confirmed compatibility blocker
+**Status:** done
 **Parent:** `16-07-26-app-harden-docker-command-boundary` (F5-HIGH-004)
 
 ## Goal
@@ -58,21 +65,35 @@ ambient Docker config, credential helpers или принимать inherited `D
 
 ## Definition Of Done
 
-- [ ] Executor всегда указывает explicit context/socket.
-- [ ] Docker Desktop macOS и Linux Docker Engine проходят real scan smoke test
-  без system-wide socket symlink и без чтения ambient Docker config.
-- [ ] Inherited `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`, TLS/proxy
+- [x] Executor всегда указывает explicit socket через `--host`.
+- [x] Docker Desktop macOS проходит live real-engine smoke через user socket без
+  system-wide symlink и ambient Docker config; тот же typed acceptance contract
+  поддерживает Linux `/var/run/docker.sock`, а полный live Linux matrix остаётся
+  в `17-07-26-app-real-engine-scan-acceptance-matrix`.
+- [x] Inherited `DOCKER_HOST`, `DOCKER_CONTEXT`, `DOCKER_CONFIG`, TLS/proxy
   variables и credential helpers не меняют approved endpoint.
-- [ ] Unexpected daemon identity fail closed.
-- [ ] Deploy и developer contexts разделены и документированы.
+- [x] Unexpected daemon identity fail closed.
+- [x] Deploy и developer contexts разделены и документированы.
 
 ## Regression Tests
 
-- Injected runner проверяет explicit context argument.
-- Fake daemon identity response с неожиданными полями отклоняется без реального Docker.
-- Real-engine acceptance проверяет Docker Desktop user socket и Linux system
+- Injected runner проверяет explicit socket argument.
+- Fake daemon identity responses с неожиданными ID, version, platform, API и
+  security options отклоняются без реального Docker.
+- Real-engine acceptance использует Docker Desktop user socket и Linux system
   socket через один typed endpoint contract.
+
+## Verification
+
+- `docker compose run --rm test`
+- `docker compose run --rm race`
+- `docker compose run --rm lint`
+- Docker Desktop explicit-socket identity probe with an empty isolated config
+- `TestRealEngineDockerEndpointIdentity` through the mounted Docker Desktop user socket
+- `git diff --check`
 
 ## Traceability
 
 `16-07-26-app-docker-context-identity` → F5-HIGH-004 (deferred scope) → Docker executor → context/identity tests.
+
+[Short summary](../short/16-07-26-app-docker-context-identity.md)
