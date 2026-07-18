@@ -3,6 +3,7 @@
 
 ## app
 - 2026-07-17 · [Minimal allowlisted scanner input contexts](short/17-07-26-app-minimal-scan-input-contexts.md)
+- 2026-07-17 · [Fix node/bun and python/pip-tools scan gaps](short/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md)
 - 2026-07-17 · [Add Explicit Project Verification Profiles](short/17-07-26-app-project-verification-profiles.md)
 - 2026-07-17 · [Add real-engine scan acceptance matrix](short/17-07-26-app-real-engine-scan-acceptance-matrix.md)
 - 2026-07-17 · [Report Scan Stages And Safe Actionable Diagnostics](short/17-07-26-app-scan-stage-results-diagnostics.md)

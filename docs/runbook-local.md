@@ -67,6 +67,10 @@ Unsupported and ambiguous constraints fail as `toolchain_incompatible`.
 The supported catalog is operator-owned because image digests differ by
 release and platform. Keep active entries for every intentionally supported
 runtime family (for example Node 20, 22, and 24) and manager/lock combination.
+The supported managers are npm, pnpm, Poetry, uv, and pip-tools. `node/bun`
+fails before Docker with an actionable unsupported-toolchain diagnostic:
+`npm-check-updates` cannot use the mandatory proxy under Bun, and native
+`bun outdated` has no stable structured output contract.
 Use `workspaces[].toolchain_profile` only as a reviewed exact override; it does
 not bypass runtime, manager, lock, platform, or capability checks. The selected
 profile and its complete hash are stored in snapshot format 5 and re-resolved
@@ -75,8 +79,12 @@ before update.
 Release inputs live under `app/scanner-images/`. Build tools into the image at
 exact versions, publish `linux/amd64` and `linux/arm64`, resolve the registry
 digest, and then add the profile to the catalog. Live scans invoke `ncu`,
-`pnpm`, Poetry, uv, or pip directly. Runtime `npx`, `bunx`, Corepack downloads,
-and `pip install` are not used by profile-based scans or updates.
+`pnpm`, Poetry, uv, or the versioned `vuelta-pip-tools-scan` helper directly.
+The pip-tools helper reads direct exact `requirements.in` pins and queries
+bounded PyPI JSON metadata; it does not inspect packages installed in the
+scanner image. Runtime `npx`, `bunx`, Corepack downloads, project dependency
+installation, and runtime `pip install` are not used by profile-based scans or
+updates.
 
 ## Real-engine acceptance matrix
 
@@ -118,12 +126,12 @@ ignored secret-like sentinel, and scanner/sandbox cleanup. It never reads
 developer registry or cloud credentials; image pulls must be public or
 pre-provisioned through the isolated Docker configuration.
 
-As of the last Docker Desktop macOS arm64 run, `node/pnpm`, `node/npm`, and
-`python/poetry`/`python/uv` pass the matrix end to end (scan and
-`update --dry-run`). `node/bun` and `python/pip-tools` have confirmed,
-unresolved scanning gaps — see
-`docs/backlog/todo/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md` — and
-should stay out of a matrix run until fixed.
+The verified Docker Desktop macOS arm64 baseline includes `node/pnpm`,
+`node/npm`, and `python/poetry`/`python/uv`. Add `python/pip-tools` with a
+released image containing `vuelta-pip-tools-scan` version 1.0.0. Keep
+`node/bun` out of the matrix until Bun offers a proxy-compatible scanner with
+a stable structured output contract; Vuelta rejects it before Docker instead
+of allowing a generic scanner failure.
 
 ## Configuration and fixtures
 

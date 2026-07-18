@@ -1,6 +1,6 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-17
 area:
@@ -12,17 +12,20 @@ related_code:
   - app/scanner-images/bun-ncu.Dockerfile
   - app/scanner-images/python-pip-tools.Dockerfile
 related_docs:
-  - docs/wip/17-07-26-app-real-engine-scan-acceptance-matrix.md
+  - docs/done/long/17-07-26-app-real-engine-scan-acceptance-matrix.md
   - docs/backlog/todo/17-07-26-app-toolchain-capability-profiles.md
   - docs/backlog/todo/17-07-26-app-self-contained-package-scanner-images.md
 source:
   kind: observation
 ---
 
+**Commits:**
+- app `063613a` — "fix: close pip-tools and bun scan gaps"
+
 # Fix node/bun and python/pip-tools scan gaps
 
-**Status:** todo, not started
-**Last checked:** 2026-07-17
+**Status:** done
+**Last checked:** 2026-07-18
 
 ## Goal
 
@@ -109,17 +112,50 @@ fixed.
 
 ## Definition Of Done
 
-- [ ] `node/bun` candidate scan works against the real, proxied egress path,
+- [x] `node/bun` candidate scan works against the real, proxied egress path,
   or is explicitly documented as unsupported with an actionable reason.
-- [ ] `python/pip-tools` candidate scan reflects the project's actual pinned
+- [x] `python/pip-tools` candidate scan reflects the project's actual pinned
   dependencies, not the scanner image's own installed packages.
-- [ ] Both profiles pass the real-engine acceptance matrix (scan + update
-  --dry-run) on Docker Desktop macOS, matching pnpm/npm/poetry/uv.
-- [ ] `docs/runbook-local.md` toolchain-profile catalog notes any remaining
+- [x] `python/pip-tools` passes the real-engine acceptance matrix (scan +
+  update --dry-run) on Docker Desktop macOS arm64. `node/bun` is intentionally
+  excluded under the unsupported alternative above.
+- [x] `docs/runbook-local.md` toolchain-profile catalog notes any remaining
   per-manager limitation.
+
+## Outcome (2026-07-18)
+
+- Added the versioned `vuelta-pip-tools-scan` helper. It accepts only direct
+  exact `requirements.in` pins, queries bounded PyPI JSON metadata through the
+  mandatory proxy, rejects external/recursive/unpinned inputs, and never
+  installs project dependencies.
+- Pip-tools updates now rewrite every reviewed exact pin and run one plain
+  `pip-compile requirements.in`; scanner recheck still happens before the
+  first sandbox mutation.
+- `node/bun` now fails before Docker and during project onboarding with an
+  actionable explanation. The Bun image remains only as an upstream
+  compatibility fixture; no Node runtime was added to it.
+- Security post-check now scans the already synchronized and allowlist-checked
+  landing copy—the exact commit candidate—rather than container-owned sandbox
+  inodes.
+- Fixed Docker Desktop identity detection for daemon names reported as
+  `docker-desktop`.
+
+## Verification (2026-07-18)
+
+- `docker compose run --rm test` — passed.
+- `docker compose run --rm lint` — passed, 0 issues.
+- `docker compose run --rm race` — passed.
+- `python-pip-tools.Dockerfile` build — passed; four embedded hermetic scanner
+  tests passed.
+- Hardened live scan (`read-only`, `noexec`, non-root, mandatory proxy) found
+  `requests` from the project fixture, not scanner-image packages.
+- Digest-pinned real-engine matrix on Docker Desktop macOS arm64 passed the
+  complete `config validate → scan → snapshot → update --dry-run` flow.
 
 ## Related
 
 - Acceptance matrix: `17-07-26-app-real-engine-scan-acceptance-matrix.md`
 - Toolchain profiles: `17-07-26-app-toolchain-capability-profiles.md`
 - Scanner images: `17-07-26-app-self-contained-package-scanner-images.md`
+
+[Short summary](../short/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md)
