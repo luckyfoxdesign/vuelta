@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-19 · [Self-contained package scanner images](short/17-07-26-app-phase1-3-self-contained-package-scanner-images.md)
 - 2026-07-19 · [Fail-open аудит scan-пути](short/19-07-26-app-phase1-1-scan-failopen-audit.md)
 - 2026-07-19 · [Adaptive toolchain resolution](short/19-07-26-app-phase1-2-adaptive-toolchain-resolution.md)
 - 2026-07-18 · [Stabilize the Local Vuelta Flow Against `dev/donutsvg`](short/18-07-26-app-donutsvg-local-smoke-fixes.md)

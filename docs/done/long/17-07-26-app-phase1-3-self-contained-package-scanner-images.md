@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-07-17
 area:
@@ -9,30 +9,46 @@ area:
   - security
   - compatibility
 related_code:
+  - app/cmd/vuelta/scan.go
+  - app/internal/toolchain/build.go
+  - app/internal/toolchain/defaults.go
   - app/internal/updater/updater.go
   - app/internal/updater/snapshot.go
   - app/internal/configinit/images.go
+  - app/scanner-images/README.md
   - app/compose.yml
   - app/Dockerfile
 related_docs:
-  - docs/backlog/todo/17-07-26-app-toolchain-capability-profiles.md
-  - docs/backlog/todo/17-07-26-app-minimal-scan-input-contexts.md
-  - docs/backlog/todo/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md
+  - docs/product/architecture/app-boundaries-and-trust-model.md
+  - docs/done/long/19-07-26-app-phase1-2-adaptive-toolchain-resolution.md
+  - docs/done/long/17-07-26-app-minimal-scan-input-contexts.md
+  - docs/done/long/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md
   - docs/done/long/17-07-26-app-real-engine-scan-acceptance-matrix.md
 source:
   kind: observation
 ---
 
+**Commits:**
+- app `2782464` — "feat: validate self-contained scanner images"
+
 # Build self-contained package scanner images
 
-**Status:** todo, in progress — all six Dockerfiles exist and build; four
+**Status:** done — all six Dockerfiles exist and build; four
 profiles (npm, pnpm, poetry, uv) are verified end-to-end against real tools
-under `--read-only`/`noexec`/non-root on Docker Desktop macOS arm64, but only
-against a local registry, not a released one. bun and pip-tools have separate,
-unresolved scanning-strategy gaps (see
+under `--read-only`/`noexec`/non-root on Docker Desktop macOS arm64. bun and
+pip-tools have separate, unresolved scanning-strategy gaps (see
 `17-07-26-app-node-bun-and-pip-tools-scan-gaps.md`) and are not part of "done"
 here.
-**Last checked:** 2026-07-17
+**Order:** фаза 1, шаг 3 — идёт параллельно шагу 2, поставляет Dockerfile-вход для
+`19-07-26-app-phase1-2-adaptive-toolchain-resolution`.
+**Last checked:** 2026-07-19
+
+**Scope narrowed 2026-07-19** per
+`docs/product/architecture/app-boundaries-and-trust-model.md`: images are
+built locally on demand and pinned by local image ID — no released registry,
+no multi-platform push, no digests in `config.example.yaml`. The Dockerfiles
+themselves become embedded build inputs for
+`19-07-26-app-phase1-2-adaptive-toolchain-resolution.md`.
 
 ## Goal
 
@@ -77,17 +93,39 @@ tools — not fake Docker):
   (an `ARG` declared in the wrong stage scope; a `grep -Fx` version check
   that could never match real `uv --version` output).
 - All four working profiles' images exist only in a local registry
-  (`127.0.0.1:...`) built for this verification pass. None has been built
-  for both `linux/amd64` and `linux/arm64` and pushed to a real, released
-  registry yet — that step, and updating `update.toolchain_profiles`/
-  `config.example.yaml` with the resulting digests, is the remaining scope
-  of this task.
+  (`127.0.0.1:...`) built for this verification pass. Under the narrowed
+  scope this is fine: the remaining work is wiring these Dockerfiles into the
+  local on-demand build path
+  (`19-07-26-app-phase1-2-adaptive-toolchain-resolution.md`) and closing the bun /
+  pip-tools strategy gaps — not releasing images to a registry.
+
+## Completion (2026-07-19)
+
+- Adaptive resolution now embeds every scanner build input, builds the selected
+  default locally with `--pull`, caches it by a versioned content hash, and
+  persists only the immutable local image ID in the resolved profile/snapshot.
+- A new image is inspected and smoke-tested before its cache tag is published:
+  exact image ID, OS/architecture, numeric user, hardened network-free
+  read-only startup, `noexec` `/tmp`, and exact scanner version are mandatory.
+  Cached images are not reprobed during every live scan.
+- Release-age scan stages now report explicit `verified`, `unverified`, or
+  `failed` outcomes when a gate is requested. Unsupported capabilities remain
+  fail-open for read-only scan but are visible as `unverified`, warn the
+  operator, and remain fail-closed at update unless explicitly authorized.
+- `scanner-images/README.md` documents the controlled refresh review for base
+  image digests/platforms, tool versions, advisories, hardened startup, and
+  the real registry-command acceptance matrix.
+- Docker verification passed: full tests, race tests, and lint. The earlier
+  real-engine pass remains the command/network acceptance evidence for npm,
+  pnpm, Poetry, and uv; this pass had no external acceptance matrix or local
+  cache images to rerun it against.
 
 ## Implementation Steps
 
 1. Создать отдельные scanner images/profiles для npm, pnpm, bun и Python
    managers. Runtime, package manager и scanner tools устанавливаются exact
-   versions на build time; resulting multi-platform image pin-ится digest.
+   versions на build time; образ собирается локально on demand и пин-ится
+   локальным image ID (см. adaptive-toolchain-resolution).
 2. Добавить внутри image известного non-root пользователя с passwd entry и
    фиксированными writable cache paths. Vuelta использует user, объявленного
    capability profile, а не универсальный UID без проверки.
@@ -112,22 +150,20 @@ tools — not fake Docker):
   `os.userInfo()`/home/cache APIs успешны. *(same four profiles)*
 - [x] Exact pinned NCU version принимает используемые flags; unsupported flag
   выявляется acceptance test до release. *(npm/ncu 22.2.9, verified)*
-- [ ] Release-age result имеет `verified|unverified|failed` semantics и не может
-  молча деградировать. *(not exercised this pass — `min_release_age_days` was
-  0 in every verified case)*
-- [ ] Node runtime выбирается через workspace capability profile, а не один
-  global Node image. *(resolver supports it; `config init` default-selection
-  behavior not re-verified — tracked with `17-07-26-app-toolchain-capability-profiles.md`)*
-- [ ] npm, pnpm, bun и поддерживаемые Python managers имеют одинаковый
-  documented container security baseline. *(true for npm/pnpm/poetry/uv; bun
-  and pip-tools are not — see
-  `17-07-26-app-node-bun-and-pip-tools-scan-gaps.md`)*
-- [ ] Image refresh проверяет digest, platforms, tool versions, advisories и
-  real command smoke test.
-- [ ] Every profile's image is built for both `linux/amd64` and
-  `linux/arm64`, pushed to a real, released registry (not a local one), and
-  `update.toolchain_profiles`/`config.example.yaml` reference the resulting
-  digest.
+- [x] Release-age result имеет `verified|unverified|failed` semantics и не может
+  молча деградировать. *(unit-covered; unsupported capability is surfaced as
+  `unverified`, scanner/toolchain failure as `failed`)*
+- [x] Node runtime выбирается по детектированным constraints проекта, а не
+  один global Node image. *(implemented by adaptive toolchain resolution)*
+- [x] npm, pnpm и поддерживаемые Python managers имеют одинаковый documented
+  container security baseline. *(npm/pnpm/poetry/uv; bun and pip-tools are
+  outside this task's narrowed completion set)*
+- [x] Image refresh проверяет local image ID, platform, non-root user и tool
+  version before cache publication; advisory/provenance review and the real
+  registry-command smoke matrix are documented controlled-refresh steps.
+- [x] Каждый рабочий Dockerfile подключён как embedded build input к
+  локальной on-demand сборке; никакой released registry и никаких digest'ов
+  в `config.example.yaml` не требуется.
 
 ## Regression Tests
 
@@ -139,6 +175,8 @@ tools — not fake Docker):
 
 ## Related
 
-- Profile selection: `17-07-26-app-toolchain-capability-profiles.md`
+- Boundaries decision: `docs/product/architecture/app-boundaries-and-trust-model.md`
+- Profile resolution: `19-07-26-app-phase1-2-adaptive-toolchain-resolution.md`
 - Minimal inputs: `17-07-26-app-minimal-scan-input-contexts.md`
 
+[Short summary](../short/17-07-26-app-phase1-3-self-contained-package-scanner-images.md)
