@@ -8,7 +8,6 @@ documentation only and is never deployed. Routing and TLS for
 
 - `git`, Docker Engine/Desktop, and Docker Compose v2;
 - Docker access for the containerized Trivy/OSV-Scanner CVE gate;
-- `crane` or Docker's `docker manifest inspect` for deliberate digest refreshes;
 - Go 1.26 only when building binaries; all tests, linting, dependency work,
   and cross-compilation run through Docker.
 
@@ -56,30 +55,31 @@ docker compose stop egress-proxy
 
 ## Toolchain profiles and scanner images
 
-Registered Node and Python workspaces can use the versioned
-`update.toolchain_profiles` catalog. A profile binds one exact scanner image,
-runtime, package-manager and scanner version, Docker platform, numeric non-root
-user, supported lock formats, and implemented gates. Vuelta reads only
-`package.json` plus the selected lock, or `pyproject.toml` plus the selected
-lock, and resolves exactly one compatible profile before calling Docker.
-Unsupported and ambiguous constraints fail as `toolchain_incompatible`.
+Registered Node and Python workspaces use adaptive embedded defaults. Vuelta
+reads only `package.json` plus the selected lock, or `pyproject.toml` plus the
+selected lock, chooses Node 20/22/24 or a supported Python runtime, and builds
+the matching embedded scanner Dockerfile locally on first use. The local image
+ID is cached by a content hash of the Dockerfile, helper files, platform, and
+build arguments; later scans reuse it without rebuilding.
 
-The supported catalog is operator-owned because image digests differ by
-release and platform. Keep active entries for every intentionally supported
-runtime family (for example Node 20, 22, and 24) and manager/lock combination.
+`update.toolchain_profiles` is optional and contains only operator-reviewed
+exceptions. A compatible override wins over the default; `config validate`
+prints `source=override` or `source=default`. Unsupported constraints and
+failed local builds are per-workspace warnings in scan summary and `--json`;
+other workspaces continue and the command returns the partial-result exit code.
 The supported managers are npm, pnpm, Poetry, uv, and pip-tools. `node/bun`
-fails before Docker with an actionable unsupported-toolchain diagnostic:
+produces an actionable unsupported-toolchain warning before Docker:
 `npm-check-updates` cannot use the mandatory proxy under Bun, and native
 `bun outdated` has no stable structured output contract.
-Use `workspaces[].toolchain_profile` only as a reviewed exact override; it does
-not bypass runtime, manager, lock, platform, or capability checks. The selected
-profile and its complete hash are stored in snapshot format 5 and re-resolved
-before update.
+Use `workspaces[].toolchain_profile` only to select a reviewed exact override;
+it does not bypass runtime, manager, lock, platform, or capability checks.
+Snapshot format 6 records the selected source, exact local image identity,
+runtime, package-manager, scanner versions, platform, user, and capabilities.
+Update-side drift enforcement for adaptive defaults is phase 2.
 
-Release inputs live under `app/scanner-images/`. Build tools into the image at
-exact versions, publish `linux/amd64` and `linux/arm64`, resolve the registry
-digest, and then add the profile to the catalog. Live scans invoke `ncu`,
-`pnpm`, Poetry, uv, or the versioned `vuelta-pip-tools-scan` helper directly.
+Build inputs live under `app/scanner-images/` and are embedded in the binary.
+Live scans invoke `ncu`, `pnpm`, Poetry, uv, or the versioned
+`vuelta-pip-tools-scan` helper directly.
 The pip-tools helper reads direct exact `requirements.in` pins and queries
 bounded PyPI JSON metadata; it does not inspect packages installed in the
 scanner image. Runtime `npx`, `bunx`, Corepack downloads, project dependency
@@ -89,9 +89,9 @@ updates.
 ## Real-engine acceptance matrix
 
 The real-engine suite is deliberately excluded from deterministic unit tests.
-It is manual/networked (or scheduled), uses the production binary, exact
-released profile images, the real internal egress proxy/network, and bounded
-12-minute case timeouts. It categorizes failures as `infrastructure`,
+It is manual/networked (or scheduled), uses the production binary, locally
+built adaptive scanner images, the real internal egress proxy/network, and
+bounded 12-minute case timeouts. It categorizes failures as `infrastructure`,
 `compatibility`, `scanner`, `parsing`, or `security`.
 
 Create a reviewed matrix from `app/acceptance/matrix.example.yaml`. Include one
@@ -168,7 +168,6 @@ be uniquely detected instead of relying on prompts:
 app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
   --name api-service --no-input --yes \
   --stack node --package-manager pnpm \
-  --toolchain-profile node22-pnpm9-arm64 --platform linux/arm64 \
   --verification test-compose-test \
   --verification build-compose-build \
   --branch main --remote origin \
@@ -220,7 +219,7 @@ app/bin/vuelta-darwin-arm64 update --dry-run SNAPSHOT_ID \
 ```
 
 `config validate`, scan output, and update confirmation print the verification
-and toolchain plans. Snapshot format 5 binds the update to the exact
+and toolchain plans. Snapshot format 6 binds the update to the exact
 verification and toolchain profile identities; changing a command, timeout,
 success code, service, runtime, tool, image, platform, capability, or step
 requires a new scan.
@@ -242,23 +241,6 @@ app/bin/vuelta-scheduler-darwin-arm64 \
 The scheduler emits one aggregate JSON document on stdout and child plans and
 diagnostics on stderr. It parses only versioned JSON envelopes, updates one
 snapshot per process, and returns non-zero for aggregated scan/update failures.
-
-## Refreshing image pins
-
-`config.example.yaml` contains real arm64 manifest digests obtained on
-2026-07-14. Refresh them only during an explicit image/toolchain update:
-
-```bash
-docker manifest inspect --verbose python:3.12-slim
-docker manifest inspect --verbose ghcr.io/astral-sh/uv:0.6.14
-docker manifest inspect --verbose node:22
-```
-
-Record the chosen platform digest in the config, retain the human-readable
-tag/version, run `vuelta config validate` with a fixture config, then execute
-the Docker test/lint suite. Update the corresponding exact `poetry`,
-`pip_tools`, or `npm_check_updates` version only after testing it in the
-pinned update image. Never replace a digest with `latest` or a tag alone.
 
 ## Acceptance checklist
 
