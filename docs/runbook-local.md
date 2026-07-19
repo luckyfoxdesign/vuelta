@@ -67,7 +67,10 @@ exceptions. A compatible override wins over the default; `config validate`
 prints `source=override` or `source=default`. Unsupported constraints and
 failed local builds are per-workspace warnings in scan summary and `--json`;
 other workspaces continue and the command returns the partial-result exit code.
-The supported managers are npm, pnpm, Poetry, uv, and pip-tools. `node/bun`
+The supported update managers are npm, pnpm, Poetry, uv, and pip-tools.
+`python/requirements` is a distinct scan-only profile for a root
+`requirements.txt` with no `requirements.in`; it returns exact-pin candidates
+but has no mutation contract or snapshot. `node/bun`
 produces an actionable unsupported-toolchain warning before Docker:
 `npm-check-updates` cannot use the mandatory proxy under Bun, and native
 `bun outdated` has no stable structured output contract.
@@ -80,8 +83,10 @@ Update-side drift enforcement for adaptive defaults is phase 2.
 Build inputs live under `app/scanner-images/` and are embedded in the binary.
 Live scans invoke `ncu`, `pnpm`, Poetry, uv, or the versioned
 `vuelta-pip-tools-scan` helper directly.
-The pip-tools helper reads direct exact `requirements.in` pins and queries
-bounded PyPI JSON metadata; it does not inspect packages installed in the
+The shared Python helper reads direct exact `requirements.in` pins for
+pip-tools or the reviewed root `requirements.txt` for the scan-only profile,
+then queries bounded PyPI JSON metadata. It reports unsupported records by
+line, does not follow `-r`/`-c`, and does not inspect packages installed in the
 scanner image. Runtime `npx`, `bunx`, Corepack downloads, project dependency
 installation, and runtime `pip install` are not used by profile-based scans or
 updates.
@@ -127,8 +132,11 @@ developer registry or cloud credentials; image pulls must be public or
 pre-provisioned through the isolated Docker configuration.
 
 The verified Docker Desktop macOS arm64 baseline includes `node/pnpm`,
-`node/npm`, and `python/poetry`/`python/uv`. Add `python/pip-tools` with a
-released image containing `vuelta-pip-tools-scan` version 1.0.0. Keep
+`node/npm`, and `python/poetry`/`python/uv`. Add `python/pip-tools` and
+`python/requirements` with a released image containing
+`vuelta-pip-tools-scan` version 1.1.0. The requirements case must assert
+scan-only candidates, no snapshot, a clean worktree, and the machine-readable
+`manifest_has_no_safe_mutation_contract` reason. Keep
 `node/bun` out of the matrix until Bun offers a proxy-compatible scanner with
 a stable structured output contract; Vuelta rejects it before Docker instead
 of allowing a generic scanner failure.
