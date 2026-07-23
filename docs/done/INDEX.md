@@ -7,6 +7,7 @@
 - 2026-07-19 · [Adaptive toolchain resolution](short/19-07-26-app-phase1-2-adaptive-toolchain-resolution.md)
 - 2026-07-19 · [Scan standalone Python requirements for vulnerabilities](short/19-07-26-app-phase1-4-python-requirements-vulnerability-scan.md)
 - 2026-07-19 · [Scan `requirements.txt` package candidates safely](short/19-07-26-app-phase1-5-python-requirements-package-scan.md)
+- 2026-07-19 · [Bootstrap trusted Docker and managed egress for adhoc scans](short/19-07-26-app-phase1-6-adhoc-docker-scan-bootstrap.md)
 - 2026-07-18 · [Stabilize the Local Vuelta Flow Against `dev/donutsvg`](short/18-07-26-app-donutsvg-local-smoke-fixes.md)
 - 2026-07-17 · [Minimal allowlisted scanner input contexts](short/17-07-26-app-minimal-scan-input-contexts.md)
 - 2026-07-17 · [Fix node/bun and python/pip-tools scan gaps](short/17-07-26-app-node-bun-and-pip-tools-scan-gaps.md)

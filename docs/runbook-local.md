@@ -25,33 +25,31 @@ make build
 `make build` writes `vuelta` and `vuelta-scheduler` binaries for darwin/arm64
 and linux/amd64 under `app/bin/`.
 
-## Local egress policy
+## Docker bootstrap and local egress policy
 
-Package-manager code has network access only through the checked-in local
-forward proxy. Its update network is Docker-internal, so an updater cannot
-fall back to Docker's default bridge. Start the proxy before a real update:
-
-```bash
-cd app
-docker compose up -d egress-proxy
-docker compose ps egress-proxy
-```
-
-The allowlist lives in `app/egress/main.go` and includes PyPI, npm, Bun,
-GitHub/GHCR, and the Docker registry endpoints used by the supported
-updaters. Add a required registry deliberately to that list, rebuild the
-proxy, and review the change before adding its workspace. The proxy must stay
-on both the default network and `vuelta-update-egress`; update containers join
-only the latter and get `HTTP(S)_PROXY` from Vuelta.
-
-If the network or proxy container is missing, `vuelta update SNAPSHOT_ID`
-returns an environment failure before launching an update container. There is
-no local bypass for a registered workspace. Stop the proxy after manual work
-if desired:
+Trust one explicit local Unix socket after reviewing the displayed daemon
+identity. Ambient Docker contexts, config, TLS, proxy variables, and credential
+helpers are ignored:
 
 ```bash
-docker compose stop egress-proxy
+app/bin/vuelta-darwin-arm64 environment bootstrap \
+  --socket "$HOME/.docker/run/docker.sock" \
+  --config "$HOME/.config/vuelta/config.yaml"
 ```
+
+Package-manager code then gets network access only through the proxy runtime
+embedded in that binary. Before the first networked stage, Vuelta builds and
+validates the proxy by local `sha256` image ID, creates or verifies its labeled
+internal network/container, waits for health, and reuses it across the command.
+Invocation-created resources are removed on exit; set
+`update.egress.persistent: true` only when reviewed resources should remain for
+later commands. A source checkout and `docker compose up` are not part of the
+installed CLI flow.
+
+The allowlist implementation lives in `app/internal/egress/egress.go` and the
+proxy in `app/internal/egressproxy/`. Foreign name collisions, stale identity,
+unexpected attachments, or failed health return a stage-specific environment
+failure. There is no unrestricted bridge fallback for scanner containers.
 
 ## Toolchain profiles and scanner images
 
@@ -143,7 +141,9 @@ of allowing a generic scanner failure.
 
 ## Configuration and fixtures
 
-Create an empty protected config, then add each project explicitly. Project
+Bootstrap creates the protected config when it does not exist. You may also
+create an empty protected config first, then bootstrap Docker and add each
+project explicitly. Project
 detection inspects only the named directory and supported project-root
 manifests, lock files, Dockerfiles, and Compose files. It does not inspect
 parent directories, `.env` files, credentials, or send project metadata to a
@@ -151,6 +151,9 @@ service. Config writes are atomic and preserve comments and safe permissions.
 
 ```bash
 app/bin/vuelta-darwin-arm64 config init --no-input \
+  --config ~/.config/vuelta/config.yaml
+app/bin/vuelta-darwin-arm64 --no-input environment bootstrap \
+  --socket /absolute/path/to/docker.sock --yes \
   --config ~/.config/vuelta/config.yaml
 app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
   --name api-service --yes --no-input \
