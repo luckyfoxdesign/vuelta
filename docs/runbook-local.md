@@ -141,6 +141,36 @@ of allowing a generic scanner failure.
 
 ## Configuration and fixtures
 
+For normal project-local use, run:
+
+```bash
+cd /absolute/path/to/project
+app/bin/vuelta-darwin-arm64 scan
+```
+
+If the root has one unambiguous supported profile, the first invocation
+atomically creates `/absolute/path/to/project/.vuelta.yaml` and immediately
+continues the scan. Repeated scans reuse it without rewriting. Project
+detection checks only allowlisted root-level markers and does not require
+`.git`; filesystem, home, temp, system, config/cache, credential, symlink, and
+ambiguous roots fail before any write. `--directory PATH` selects the exact
+canonical root. `--config PATH` disables auto-creation and uses only the
+selected config.
+
+`.vuelta.yaml` contains project policy only and keeps `workspace.path: .`.
+Docker endpoint/daemon trust and snapshot state remain in the OS user config.
+Bootstrap machine trust once with an explicit socket:
+
+```bash
+app/bin/vuelta-darwin-arm64 environment bootstrap \
+  --socket /absolute/path/to/docker.sock --yes \
+  --config ~/.config/vuelta/config.yaml
+```
+
+Gitless scans return dependency/vulnerability results normally and expose the
+machine-readable `git_repository_not_found` capability reason. Git-bound
+snapshot/update stages remain disabled until Git metadata exists.
+
 Bootstrap creates the protected config when it does not exist. You may also
 create an empty protected config first, then bootstrap Docker and add each
 project explicitly. Project
