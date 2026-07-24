@@ -4,6 +4,7 @@
 ## app
 - 2026-07-24 · [Project-Local Config And Zero-Setup Scan](short/24-07-26-app-project-local-config-auto-scan.md)
 - 2026-07-24 · [Store Scan Reports And Update Snapshots In The Target Project](short/24-07-26-app-project-local-scan-state.md)
+- 2026-07-24 · [Scan: Interactive Stack Selection On Ambiguous Root](short/24-07-26-app-scan-ambiguous-root-interactive-stack.md)
 - 2026-07-23 · [Простой локальный onboarding и безопасный egress для Vuelta CLI](short/23-07-26-app-cli-only-local-onboarding-and-egress-diagnostics.md)
 - 2026-07-19 · [Self-contained package scanner images](short/17-07-26-app-phase1-3-self-contained-package-scanner-images.md)
 - 2026-07-19 · [Fail-open аудит scan-пути](short/19-07-26-app-phase1-1-scan-failopen-audit.md)

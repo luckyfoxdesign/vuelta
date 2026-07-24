@@ -74,9 +74,18 @@ produces an actionable unsupported-toolchain warning before Docker:
 `bun outdated` has no stable structured output contract.
 Use `workspaces[].toolchain_profile` only to select a reviewed exact override;
 it does not bypass runtime, manager, lock, platform, or capability checks.
-Snapshot format 6 records the selected source, exact local image identity,
-runtime, package-manager, scanner versions, platform, user, and capabilities.
+Snapshot format 7 records the exact target root plus the selected source,
+exact local image identity, runtime, package-manager, scanner versions,
+platform, user, and capabilities.
 Update-side drift enforcement for adaptive defaults is phase 2.
+
+Supported pairs and their detection, exact scan inputs, constraints, scanner
+argv/decoder, optional mutation contract, and intended changed paths come from
+the explicit built-in catalog in `app/internal/ecosystems/catalog`. Concrete
+implementations live under `app/internal/ecosystems`; core execution and
+security policy remain outside adapters. New snapshots also bind the adapter
+ID/version. Legacy format-7 snapshots without those two fields remain valid
+only through their existing TTL.
 
 Build inputs live under `app/scanner-images/` and are embedded in the binary.
 Live scans invoke `ncu`, `pnpm`, Poetry, uv, or the versioned
@@ -123,8 +132,9 @@ scripts/real-engine-acceptance.sh /absolute/path/to/matrix.yaml
 
 The harness creates temporary Git fixtures on a path mounted identically into
 the test container and host daemon, starts only the checked-in egress proxy,
-and runs `config validate → scan --only packages → snapshot load → update
---dry-run`. It verifies the profile/input identity, clean live worktree, an
+and runs `config validate → project onboarding → scan --only packages →
+project-local snapshot load → targeted update --dry-run`. It verifies the
+profile/input identity, clean live worktree, an
 ignored secret-like sentinel, and scanner/sandbox cleanup. It never reads
 developer registry or cloud credentials; image pulls must be public or
 pre-provisioned through the isolated Docker configuration.
@@ -132,12 +142,17 @@ pre-provisioned through the isolated Docker configuration.
 The verified Docker Desktop macOS arm64 baseline includes `node/pnpm`,
 `node/npm`, and `python/poetry`/`python/uv`. Add `python/pip-tools` and
 `python/requirements` with a released image containing
-`vuelta-pip-tools-scan` version 1.1.0. The requirements case must assert
+`vuelta-pip-tools-scan` version 1.1.1. The requirements case must assert
 scan-only candidates, no snapshot, a clean worktree, and the machine-readable
 `manifest_has_no_safe_mutation_contract` reason. Keep
 `node/bun` out of the matrix until Bun offers a proxy-compatible scanner with
 a stable structured output contract; Vuelta rejects it before Docker instead
 of allowing a generic scanner failure.
+
+When adding an adapter, update the explicit catalog and shared contract test,
+then add malformed/oversized/symlink fixtures and a real-engine case covering
+the exact scanner/update argv and unchanged hardening. See
+`docs/product/architecture/ecosystem-adapters.md`.
 
 ## Configuration and fixtures
 
@@ -149,16 +164,33 @@ app/bin/vuelta-darwin-arm64 scan
 ```
 
 If the root has one unambiguous supported profile, the first invocation
-atomically creates `/absolute/path/to/project/.vuelta.yaml` and immediately
-continues the scan. Repeated scans reuse it without rewriting. Project
+atomically creates `/absolute/path/to/project/.vuelta.yaml`, adds only
+`/.vuelta/` to the root `.gitignore`, and immediately continues the scan.
+Review and commit those versioned files; the first snapshot is deliberately
+deferred until a clean repeated scan. Later scans reuse onboarding without
+rewriting it. Project
 detection checks only allowlisted root-level markers and does not require
-`.git`; filesystem, home, temp, system, config/cache, credential, symlink, and
-ambiguous roots fail before any write. `--directory PATH` selects the exact
-canonical root. `--config PATH` disables auto-creation and uses only the
+`.git`; filesystem, home, temp, system, config/cache, credential, and symlink
+roots fail before any write. An ambiguous root (more than one detected stack,
+package manager, or other required selection) prompts for the missing value
+on an interactive TTY and otherwise fails before any write; `--no-input` and
+`--json` always fail closed without prompting. `--directory PATH` selects the
+exact canonical root. `--config PATH` disables auto-creation and uses only the
 selected config.
 
 `.vuelta.yaml` contains project policy only and keeps `workspace.path: .`.
-Docker endpoint/daemon trust and snapshot state remain in the OS user config.
+Docker endpoint/daemon trust remains in the OS user config. Operational state
+is private to the selected project:
+
+```text
+.vuelta/
+├── last-scan.md
+└── snapshots/<SNAPSHOT_ID>.json
+```
+
+The directory and files use 0700/0600 modes. Symlinks, special files,
+permissive/foreign state, oversized reports/snapshots, and cross-project
+snapshot copies fail closed.
 Bootstrap machine trust once with an explicit socket:
 
 ```bash
@@ -202,8 +234,14 @@ When detection finds more than one supported stack, package manager, or
 verification candidate, select values explicitly. Repeat `--verification` for
 a multi-step profile, or pass `--scan-only` deliberately. Existing configs are
 never overwritten by init; full replacement requires `config init --replace`
-plus a reviewed confirmation. For scripts and CI, pass all values that cannot
-be uniquely detected instead of relying on prompts:
+plus a reviewed confirmation. A recognized legacy machine config with no
+`schema_version` is different: interactive commands offer the narrow
+`config migrate` operation, which preserves compatible settings, names any
+retired fields it must remove, and atomically adds the current schema marker.
+Ambiguous conversions fail closed. Automation must confirm that exact migration with
+`vuelta --no-input config migrate --yes`; explicit unsupported versions are
+never rewritten. For scripts and CI, pass all values that cannot be uniquely
+detected instead of relying on prompts:
 
 ```bash
 app/bin/vuelta-darwin-arm64 project add /absolute/path/to/project \
@@ -255,19 +293,26 @@ app/bin/vuelta-darwin-arm64 config validate \
   --config ~/.config/vuelta/config.yaml
 app/bin/vuelta-darwin-arm64 scan --project api-service \
   --config ~/.config/vuelta/config.yaml
-app/bin/vuelta-darwin-arm64 update --dry-run SNAPSHOT_ID \
+app/bin/vuelta-darwin-arm64 update --directory /absolute/path/to/project \
+  --snapshot SNAPSHOT_ID --dry-run \
   --config ~/.config/vuelta/config.yaml
 ```
 
 `config validate`, scan output, and update confirmation print the verification
-and toolchain plans. Snapshot format 6 binds the update to the exact
+and toolchain plans. Snapshot format 7 binds the update to the exact target,
 verification and toolchain profile identities; changing a command, timeout,
 success code, service, runtime, tool, image, platform, capability, or step
 requires a new scan.
 
-Use the Linux binary on Linux. `scan` is read-only. `update --dry-run` still
-creates and removes a sandbox, but never commits, pushes, or creates a deploy
-candidate. A durable update requires an interactive confirmation or `--yes`.
+Use the Linux binary on Linux. After explicit onboarding, `scan` does not
+mutate manifests, locks, or source; it only atomically refreshes ignored
+`last-scan.md`, writes ready snapshots, and safely cleans expired recognized
+snapshots. `update` resolves exact cwd or `--directory` before opening state.
+Without `--snapshot` it selects the newest plan in that target only; an
+invalid/stale/expired newest plan never falls back to an older one.
+`update --dry-run` still creates and removes a sandbox, but never commits,
+pushes, or creates a deploy candidate. A durable update requires an
+interactive confirmation or `--yes`.
 
 To exercise the external automation path, use deterministic fixtures or a
 reviewed non-production config:
@@ -280,8 +325,9 @@ app/bin/vuelta-scheduler-darwin-arm64 \
 ```
 
 The scheduler emits one aggregate JSON document on stdout and child plans and
-diagnostics on stderr. It parses only versioned JSON envelopes, updates one
-snapshot per process, and returns non-zero for aggregated scan/update failures.
+diagnostics on stderr. It parses only versioned JSON envelopes, passes each
+ready result's exact `directory` plus `snapshot_id`, updates one snapshot per
+process, and returns non-zero for aggregated scan/update failures.
 
 ## Acceptance checklist
 
