@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-26 · [Resolve Image Digests At Scan Time Instead Of Asking The User For Them](short/26-07-26-app-image-scan-digest-resolution.md)
 - 2026-07-26 · [Missing Runtime Image Digest Is Reported As Ambiguous Detection](short/26-07-26-app-runtime-image-error-misattributed.md)
 - 2026-07-25 · [Interactive Progress Indicator During Scan](short/25-07-26-app-scan-progress-indicator.md)
 - 2026-07-25 · [Ambiguity Error Names A `--stack` Flag That `scan` Rejects](short/25-07-26-app-stack-flag-missing.md)
