@@ -3,6 +3,7 @@
 
 ## app
 - 2026-07-25 · [Deterministic Stack Resolution For Human And Automation](short/25-07-26-app-stack-resolution-ux.md)
+- 2026-07-25 · [Structure `--verbose` Scan Output](short/25-07-26-app-verbose-output-structure.md)
 - 2026-07-24 · [Project-Local Config And Zero-Setup Scan](short/24-07-26-app-project-local-config-auto-scan.md)
 - 2026-07-24 · [Store Scan Reports And Update Snapshots In The Target Project](short/24-07-26-app-project-local-scan-state.md)
 - 2026-07-24 · [Scan: Interactive Stack Selection On Ambiguous Root](short/24-07-26-app-scan-ambiguous-root-interactive-stack.md)

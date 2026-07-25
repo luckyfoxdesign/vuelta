@@ -1,12 +1,20 @@
 ---
 type: task
-status: todo
+status: done
 project: app
 created: 2026-07-25
 area:
   - cli
   - ux
+related_code:
+  - app/cmd/vuelta/scan.go
+  - app/cmd/vuelta/scan_test.go
+related_docs:
+  - docs/backlog/todo/25-07-26-app-scan-progress-indicator.md
 ---
+
+**Commits:**
+- app `17562c3` — "fix: structure vuelta scan --verbose output into sections"
 
 # Structure `--verbose` Scan Output
 
@@ -69,12 +77,15 @@ Problems observed:
 
 ## Definition Of Done
 
-- [ ] No warning is printed twice for the same condition.
-- [ ] Vulnerabilities render as a table, not repeated single lines.
-- [ ] Verbose output has clear section separation (onboarding / table / vulnerabilities / details / warnings).
-- [ ] `--no-color` output stays clean and script/log friendly.
-- [ ] Covered by a test or manually verified via `docker compose run --rm test`.
+- [x] No warning is printed twice for the same condition.
+- [x] Vulnerabilities render as a table, not repeated single lines.
+- [x] Verbose output has clear section separation (onboarding / table / vulnerabilities / details / warnings).
+- [x] `--no-color` output stays clean and script/log friendly.
+- [x] Covered by a test or manually verified via `docker compose run --rm test`.
 
 ## Related
 
 - Related tasks: `docs/backlog/todo/25-07-26-app-scan-progress-indicator.md`
+
+---
+[Short summary](../short/25-07-26-app-verbose-output-structure.md)
