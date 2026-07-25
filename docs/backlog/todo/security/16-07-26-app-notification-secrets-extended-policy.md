@@ -10,7 +10,7 @@ related_code:
   - app/internal/notify/notify.go
 related_docs:
   - docs/wip/SECURITY_AUDIT_FABLE5.md
-  - docs/backlog/todo/16-07-26-app-protect-notification-secrets.md
+  - docs/done/long/16-07-26-app-protect-notification-secrets.md
 source:
   kind: observation
 ---

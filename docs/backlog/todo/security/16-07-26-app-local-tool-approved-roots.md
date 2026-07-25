@@ -10,7 +10,7 @@ related_code:
   - app/cmd/vuelta/scan.go
 related_docs:
   - docs/wip/SECURITY_AUDIT_FABLE5.md
-  - docs/backlog/todo/16-07-26-app-harden-local-tool-resolution.md
+  - docs/done/long/16-07-26-app-harden-local-tool-resolution.md
 source:
   kind: observation
 ---

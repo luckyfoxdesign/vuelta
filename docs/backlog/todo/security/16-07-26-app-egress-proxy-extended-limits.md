@@ -9,7 +9,7 @@ related_code:
   - app/egress/main.go
 related_docs:
   - docs/wip/SECURITY_AUDIT_FABLE5.md
-  - docs/backlog/todo/16-07-26-app-harden-egress-proxy.md
+  - docs/done/long/16-07-26-app-harden-egress-proxy.md
 source:
   kind: observation
 ---

@@ -22,7 +22,7 @@ related_code:
 related_docs:
   - docs/done/long/16-07-26-app-harden-docker-command-boundary.md
   - docs/done/long/13-07-26-app-fix-compose-policy-boundaries.md
-  - docs/backlog/todo/security/16-07-26-app-docker-context-identity.md
+  - docs/done/long/16-07-26-app-docker-context-identity.md
 source:
   kind: discussion
 ---
