@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-25 · [Interactive Progress Indicator During Scan](short/25-07-26-app-scan-progress-indicator.md)
 - 2026-07-25 · [Deterministic Stack Resolution For Human And Automation](short/25-07-26-app-stack-resolution-ux.md)
 - 2026-07-25 · [Structure `--verbose` Scan Output](short/25-07-26-app-verbose-output-structure.md)
 - 2026-07-24 · [Project-Local Config And Zero-Setup Scan](short/24-07-26-app-project-local-config-auto-scan.md)
