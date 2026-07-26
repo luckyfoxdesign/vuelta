@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-07-26 · [Docker-Only Candidate Scan](short/26-07-26-app-docker-only-scan-candidate-stage-fails.md)
 - 2026-07-26 · [Resolve Image Digests At Scan Time Instead Of Asking The User For Them](short/26-07-26-app-image-scan-digest-resolution.md)
 - 2026-07-26 · [Missing Runtime Image Digest Is Reported As Ambiguous Detection](short/26-07-26-app-runtime-image-error-misattributed.md)
 - 2026-07-26 · [Scan Preflight Header And Elapsed Time](short/26-07-26-app-scan-progress-context-a-preflight-header.md)
