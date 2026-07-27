@@ -4,6 +4,7 @@
 ## app
 - 2026-07-27 · [Align Corpus Result Contracts With CLI Scan Semantics](short/27-07-26-app-scan-flexibility-01-corpus-result-contracts.md)
 - 2026-07-27 · [Resolve Real-World Runtime Constraints To Compatible Toolchains](short/27-07-26-app-scan-flexibility-02-runtime-constraint-compatibility.md)
+- 2026-07-27 · [Support Read-Only Npm Scans Without A Lockfile](short/27-07-26-app-scan-flexibility-03-npm-manifest-only-scan.md)
 - 2026-07-26 · [Docker-Only Candidate Scan](short/26-07-26-app-docker-only-scan-candidate-stage-fails.md)
 - 2026-07-26 · [Resolve Image Digests At Scan Time Instead Of Asking The User For Them](short/26-07-26-app-image-scan-digest-resolution.md)
 - 2026-07-26 · [Real-World Corpus Scan Harness](short/26-07-26-app-real-world-corpus-scan-harness.md)
