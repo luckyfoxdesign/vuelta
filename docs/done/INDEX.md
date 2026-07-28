@@ -3,6 +3,7 @@
 
 ## app
 - 2026-07-28 · [Reclaim Scan Docker Resources After Forced Exit](short/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md)
+- 2026-07-28 · [Make Trivy Cache Refresh Safe And Predictable](short/28-07-26-app-trivy-cache-refresh-lifecycle.md)
 - 2026-07-28 · [Fix Trivy Database Cache Ownership And Reuse](short/28-07-26-app-trivy-db-volume-ownership-not-applied.md)
 - 2026-07-27 · [Align Corpus Result Contracts With CLI Scan Semantics](short/27-07-26-app-scan-flexibility-01-corpus-result-contracts.md)
 - 2026-07-27 · [Resolve Real-World Runtime Constraints To Compatible Toolchains](short/27-07-26-app-scan-flexibility-02-runtime-constraint-compatibility.md)
