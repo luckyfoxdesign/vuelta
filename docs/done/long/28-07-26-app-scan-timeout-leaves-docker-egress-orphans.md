@@ -1,6 +1,6 @@
 ---
-type: bug
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-07-28
 area:
@@ -9,18 +9,23 @@ area:
   - docker
   - egress
 related_code:
+  - app/cmd/vuelta/cleanup_guardian.go
   - app/internal/scancontainer/scancontainer.go
   - app/internal/egress/egress.go
+  - app/internal/runlease/
   - app/internal/corpus/runner.go
 related_docs:
-  - docs/wip/28-07-26-app-trivy-db-volume-ownership-not-applied.md
+  - docs/done/short/28-07-26-app-trivy-db-volume-ownership-not-applied.md
 source:
   kind: observation
 ---
 
+**Commits:**
+- app `923f653` — "fix: reclaim scan resources after parent exit"
+
 # External Scan Timeout Leaves Scanner Containers And Managed Egress Resources Running
 
-**Status:** todo, not started
+**Status:** done
 **Last checked:** 2026-07-28
 
 ## Goal
@@ -62,13 +67,30 @@ removed by recovery.
 
 ## Definition Of Done
 
-- [ ] An externally timed-out scan does not leave its scanner container
+- [x] An externally timed-out scan does not leave its scanner container
       running indefinitely.
-- [ ] Per-invocation fallback proxy containers and networks are reclaimed
+- [x] Per-invocation fallback proxy containers and networks are reclaimed
       safely after abnormal termination.
-- [ ] Recovery targets only resources with the exact Vuelta ownership and
+- [x] Recovery targets only resources with the exact Vuelta ownership and
       contract labels; persistent configured egress is preserved.
-- [ ] Regression coverage exercises forced parent cancellation/termination,
+- [x] Regression coverage exercises forced parent cancellation/termination,
       not only ordinary context cancellation where deferred cleanup still runs.
-- [ ] A subsequent scan does not report occupied managed-egress names because
+- [x] A subsequent scan does not report occupied managed-egress names because
       of resources left by the interrupted invocation.
+
+## Implementation
+
+- Scanner containers, input images, fallback proxies, and fallback networks
+  carry exact owner, lifecycle-contract, invocation, and resource labels.
+- A detached cleanup guardian watches a parent-owned pipe. A forced parent
+  exit closes the pipe and triggers bounded label-scoped Docker cleanup.
+- Managed egress recovery runs under the existing lifecycle lock before name
+  collision checks. This removes labeled scanner attachments left by a dead
+  invocation while preserving configured persistent egress without an
+  invocation label.
+- Regression coverage kills a real parent test process and verifies that its
+  detached guardian observes the abnormal exit. Separate Docker-boundary tests
+  verify exact filters and persistent-resource preservation.
+
+---
+[Short summary](../short/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md)

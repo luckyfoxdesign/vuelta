@@ -70,7 +70,7 @@ That `cp`-into-a-stopped-container step is running (confirmed via `database.go`'
 - [ ] `scripts/corpus-scan.sh` run against the corpus shows the vulnerability stage no longer failing for these 14 previously-broken cases.
 
 The 14-case verification is blocked by
-`docs/backlog/bugs/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md`:
+`docs/done/short/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md`:
 vulnerability succeeds before the first externally timed-out case, then the
 orphaned scanner and fallback egress resources cause later cases to fail with
 `category=policy`. The focused fresh-volume case passes both harness passes.
@@ -78,7 +78,7 @@ orphaned scanner and fallback egress resources cause later cases to fail with
 ## Related
 
 - Corpus harness: `scripts/corpus-scan.sh`, `acceptance/corpus.example.yaml`.
-- Timeout/orphan blocker: `docs/backlog/bugs/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md`.
+- Timeout/orphan blocker: `docs/done/short/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md`.
 - Not related to and does not block: `docs/done/short/27-07-26-app-scan-flexibility-05-pnpm-scanner-robustness.md` and the other recent `app-scan-flexibility-*` fixes — those are confirmed working correctly in this same investigation.
 
 ---
