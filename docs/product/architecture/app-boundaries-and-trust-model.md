@@ -1,0 +1,162 @@
+---
+type: architecture
+status: done
+project: app
+created: 2026-07-19
+area:
+  - architecture
+  - security
+  - configuration
+source:
+  kind: discussion
+---
+
+# Границы проекта, модель угроз и асимметрия scan/update
+
+**Решение принято:** 2026-07-19.
+
+## Что такое vuelta
+
+One-shot CLI **одного оператора на его собственной машине**: сканирует явно
+зарегистрированные проекты на устаревшие зависимости и уязвимости, применяет
+один reviewed snapshot обновлений в контейнерах, гоняет тесты, коммитит,
+пушит, уведомляет.
+
+Vuelta — **не** сервис, **не** multi-tenant продукт и **не** дистрибутив
+конфигураций. Любая фича, имеющая смысл только для «многих незнакомых друг с
+другом пользователей», находится за границей проекта.
+
+## Модель угроз
+
+Единственная граница доверия:
+
+- **Доверяем**: оператору и его машине — `config.yaml`, локальному Docker
+  daemon, локальным файлам и ключам оператора.
+- **Не доверяем**: коду и файлам сканируемого/обновляемого проекта, ответам
+  package registries, выводу дочерних процессов, содержимому контейнеров.
+
+Явно **вне** модели угроз (от этого не защищаемся кодом):
+
+- «вредоносный `config.yaml`» — конфиг пишет оператор, это его машина;
+- компрометация машины оператора — на этом уровне игра уже проиграна;
+- компрометация собственных репозиториев оператора;
+- «пользователь скачал не тот конфиг» — конфиги не распространяются вообще
+  (см. ниже), значит и защищать нечего.
+
+Защита конфига — локальная и достаточная: права файлов, структурная
+валидация, никаких секретов внутри. Криптографическая цепочка доверия для
+конфигов/профилей (подписи, anti-rollback, ротация ключей) — вне границ
+проекта.
+
+## Асимметрия scan/update
+
+- **`scan` — read-only относительно manifest/lock/source и должен работать
+  всегда.** Явные исключения — reviewable onboarding (`.vuelta.yaml` и exact
+  `/.vuelta/` в корневом `.gitignore`) и private operational state внутри
+  `.vuelta/`: bounded `last-scan.md`, ready snapshot JSON и cleanup только
+  распознанных expired snapshots.
+  Ошибка совместимости, неизвестный стек, недостающий профиль — это
+  **частичный результат + warning**, а не отказ. Fail-closed в scan-пути
+  допустим только там, где реально исполняется недоверенный код (контейнер
+  сканера остаётся hardened).
+- **`update` — единственное место строгости.** Он меняет файлы, запускает
+  чужие тесты, коммитит и пушит. Здесь остаются pinned digests, sandbox,
+  allowlists, egress-политика, snapshot review и fail-closed на каждом шаге.
+
+Target выбирается до snapshot authority: exact cwd либо `--directory`, без
+parent walk, sweep соседних workspaces или global state. Только после этого
+CLI bounded-перечисляет `<target>/.vuelta/snapshots/`; `--snapshot ID` уточняет
+plan внутри того же target и не может перенаправить filesystem authority.
+Newest invalid/stale/expired plan не вызывает fallback на старый.
+
+Лакмус для любой новой проверки: *«если она сработает ложно, сломается ли
+`vuelta scan -p project` на честном проекте?»* Если да — проверка переезжает
+в update-путь или становится warning.
+
+## Профили — кэш детекции, а не входное требование
+
+- Built-in adapter из явного `internal/ecosystems/catalog` читает только свои
+  allowlisted root manifest/lock inputs, а `internal/toolchain` резолвит
+  профиль **на лету**: adapter-owned декларативный default
+  runtime-образов плюс локальная on-demand сборка scanner-образа из embedded
+  Dockerfile. Результат кэшируется локально.
+- `update.toolchain_profiles` в `config.yaml` — только **явный operator
+  override** для исключений. Дефолт — конвенция, конфиг — исключение.
+- Snapshot по-прежнему пин-ится к разрешённому профилю; drift проверяет
+  `update` (fail closed), а не `scan`.
+
+Полная граница capability adapters, security ownership и процедура добавления
+новой пары: [Built-in ecosystem adapters](ecosystem-adapters.md).
+
+## Конфиги локальны и не распространяются
+
+Vuelta не имеет и не будет иметь механизма распространения
+конфигураций/профилей: ни подписанного каталога, ни `catalog sync`, ни
+публикации curated-профилей. Причины:
+
+- комбинаторика реальных окружений (runtime × manager × lock format ×
+  platform × policy) делает любой глобальный каталог неадаптивным по
+  построению — правильный ответ генерируется из самого проекта;
+- ответственность за то, что оператор скачивает и кладёт себе в конфиг,
+  лежит на операторе, а не на CLI;
+- для аудитории из одного оператора цена доверенной цепочки распространения
+  (подписи, freshness, anti-rollback, ротация ключей, каталог-репо с CI)
+несоизмерима с пользой.
+
+## Целевой опыт (acceptance-критерий проекта)
+
+Свежая машина → `vuelta config init` → `vuelta scan -p project` — работает с
+первого раза на обычном node/python-проекте. Ноль digest'ов, вписанных
+руками.
+
+## Фазирование (решение 2026-07-19)
+
+Работа идёт строго по фазам; фаза 2 не начинается, пока фаза 1 не «как часы».
+
+- **Фаза 1 — только scan.** Единственный milestone: acceptance-критерий выше
+  выполняется стабильно на реальных проектах. В scope: детекция, on-the-fly
+  резолв профилей, локальная сборка scanner-образов, fail-open диагностика,
+  scan summary/`--json`. Snapshot по-прежнему создаётся scan'ом (это его
+  выход), но всё, что исполняется только в `update` — drift-проверки,
+  sandbox-обновления, тесты проектов, commit/push, autofix, gitops —
+  **заморожено**: ни новых фич, ни рефакторингов update-пути, кроме починки
+  сломанной сборки/тестов.
+- **Фаза 2 — update.** Начинается после фазы 1; вся строгость (pinned
+  digests, drift rejection, allowlists, review) живёт здесь.
+- Optional-hardening задачи из `docs/backlog/todo/security/` остаются
+  отложенными и не входят в фазу 1.
+
+## Последствия для backlog (2026-07-19)
+
+- **Отклонено**: `18-07-26-app-remote-profile-catalog` (перемещено в
+  `docs/ideas/`), `17-07-26-app-toolchain-profile-suggest-command`,
+  `17-07-26-app-toolchain-profile-build-command` — все три существовали
+  только чтобы обслуживать ручное/распространяемое курирование профилей.
+- **Переписано**: `17-07-26-app-toolchain-capability-profiles` →
+  `docs/backlog/todo/19-07-26-app-phase1-2-adaptive-toolchain-resolution.md`
+  (fail-closed резолвер заменён на on-the-fly дефолты + override).
+- **Сужено**: `17-07-26-app-phase1-3-self-contained-package-scanner-images` — без
+  released registry и мультиплатформенных digest'ов в конфиге; образы
+  собираются локально on demand.
+- **Фаза 1**: `19-07-26-app-phase1-2-adaptive-toolchain-resolution` сужена до
+  scan-пути; update-drift часть вынесена в фазу 2.
+- **План фазы 1** — номер шага зашит в имя файла (`phase1-N`) и в
+  `Order:`-строку каждой задачи:
+  1. `19-07-26-app-phase1-1-scan-failopen-audit` — инвентарь и разбор
+     жёстких отказов scan-пути *(done)*;
+  2. `19-07-26-app-phase1-2-adaptive-toolchain-resolution` — on-the-fly
+     резолв профилей;
+  3. `17-07-26-app-phase1-3-self-contained-package-scanner-images` —
+     параллельно шагу 2, её Dockerfile-вход;
+  4. `19-07-26-app-phase1-4-python-requirements-vulnerability-scan` —
+     независимый CVE input для обычного `requirements.txt`;
+  5. `19-07-26-app-phase1-5-python-requirements-package-scan` — безопасный
+     scan-only поиск package candidates для `requirements.txt`;
+  6. `19-07-26-app-phase1-6-adhoc-docker-scan-bootstrap` — onboarding
+     trusted Docker endpoint и управляемый egress для установленного CLI;
+  7. `19-07-26-app-phase1-7-config-schema-migration` — явная миграция
+     legacy config после стабилизации нового runtime/config contract;
+  8. `19-07-26-app-phase1-8-park-phase2-code` — ненужный phase-2 код
+     переезжает в gitignored `app/attic/`, а не удаляется;
+  9. `17-07-26-app-phase1-9-linux-engine-scan-smoke` — финальная
+     real-engine верификация всей phase-1 цепочки.
