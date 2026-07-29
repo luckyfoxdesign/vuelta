@@ -13,7 +13,7 @@ related_code:
   - app/internal/vulnscan/platform.go
   - app/internal/vulnscan/vulnscan.go
 related_docs:
-  - docs/wip/17-07-26-app-phase1-9-linux-engine-scan-smoke.md
+  - docs/backlog/todo/17-07-26-app-phase1-9-linux-engine-scan-smoke.md
 source:
   kind: observation
 ---
@@ -71,8 +71,8 @@ images or future manifest mistakes.
 
 ## Related
 
-- Active Linux Engine verification:
-  `docs/wip/17-07-26-app-phase1-9-linux-engine-scan-smoke.md`
+- Deferred Linux Engine verification:
+  `docs/backlog/todo/17-07-26-app-phase1-9-linux-engine-scan-smoke.md`
 
 ---
 [Short summary](../short/29-07-26-app-classify-scanner-platform-mismatch.md)
