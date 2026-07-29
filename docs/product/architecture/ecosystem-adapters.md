@@ -48,12 +48,38 @@ loading.
 | `python/poetry` | `pyproject.toml` + `poetry.lock` | `poetry.toml` | `poetry-v2` | installed Poetry; unavailable | candidate-bound `poetry add`; both input files |
 | `python/uv` | `pyproject.toml` + `uv.lock` | none | `uv-v1` | installed `uv`; unavailable | candidate-bound `uv add --no-sync`; both input files |
 | `python/pip-tools` | detect `requirements.in`; scan requires `requirements.in` + `requirements.txt` | `pip.conf` | `requirements` | `vuelta-pip-tools-scan`; unavailable | exact-pin rewrite + `pip-compile`; both input files |
-| `python/requirements` | `requirements.txt` | none | `requirements-direct` | `vuelta-pip-tools-scan`; unavailable | scan-only; `requirements.txt` |
+| `python/requirements` | `requirements.txt`; optional root `pyproject.toml` supplies only `project.requires-python` | none | `requirements-direct` | `vuelta-pip-tools-scan`; unavailable | scan-only; only the reviewed requirements graph enters the scanner |
 
-Node defaults support runtime families 20, 22, and 24. Python defaults support
-3.11, 3.12, and 3.13. Exact manager/scanner versions and Docker build
-arguments are owned by the corresponding adapter; operator overrides must
-match the same scanner and lock-format policy.
+Node defaults support runtime families 20, 22, and 24. Python uses one
+versioned, immutable runtime policy shared by Poetry, uv, pip-tools, and the
+scan-only requirements adapter. Runtime constraints select the highest
+compatible reviewed family; project input cannot add a family or choose an
+arbitrary image.
+
+<!-- generated:python-runtime-policy:start -->
+| CPython family | Reviewed lifecycle | Scheduled upstream EOL |
+|---|---|---|
+| 3.10 | security | 2026-10 |
+| 3.11 | security | 2027-10 |
+| 3.12 | security | 2028-10 |
+| 3.13 | bugfix | 2029-10 |
+| 3.14 | bugfix | 2030-10 |
+
+The no-constraint fallback is **Python 3.12**. Scanner base images use `python:<family>-slim-bookworm`.
+<!-- generated:python-runtime-policy:end -->
+
+Lifecycle fields record the upstream status reviewed when the catalog changed;
+they are not refreshed or enforced from network data at scan time. A family is
+removed only by a reviewed catalog change after upstream EOL or when the pinned
+scanner toolchain no longer passes both supported Docker platforms. Python
+3.10 is therefore scheduled for explicit review by October 2026.
+
+The Python policy is the source for adapter resolution, diagnostics, unit-test
+matrices, and acceptance boundary checks. Exact manager/scanner versions and
+Docker build arguments remain owned by the corresponding adapter; operator
+overrides must match the same scanner and lock-format policy. Run
+`scripts/sync-python-runtime-policy.py` from the workspace root to fail on
+documentation drift, or add `--write` to refresh the generated tables.
 
 ## Capability boundary
 

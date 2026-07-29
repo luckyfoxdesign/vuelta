@@ -3,6 +3,7 @@
 
 ## app
 - 2026-07-29 · [Classify Scanner Platform Mismatches Safely](short/29-07-26-app-classify-scanner-platform-mismatch.md)
+- 2026-07-29 · [Expand And Centralize Python Runtime Support](short/29-07-26-app-expand-and-centralize-python-runtime-support.md)
 - 2026-07-28 · [Add A Configurable Project Scan Timeout](short/28-07-26-app-configurable-project-scan-timeout.md)
 - 2026-07-28 · [Add A Configurable Corpus Case Timeout](short/28-07-26-app-corpus-configurable-case-timeout.md)
 - 2026-07-28 · [Bound And Diagnose The Gperdomor Pnpm Candidate Scan](short/28-07-26-app-pnpm-candidate-scan-timeout.md)

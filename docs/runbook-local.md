@@ -79,6 +79,29 @@ exact local image identity, runtime, package-manager, scanner versions,
 platform, user, and capabilities.
 Update-side drift enforcement for adaptive defaults is phase 2.
 
+Python runtime support is a reviewed embedded catalog, not a live lifecycle
+lookup. The same catalog drives Poetry, uv, pip-tools, requirements scanning,
+diagnostics, and test matrices:
+
+<!-- generated:python-runtime-policy:start -->
+| CPython family | Reviewed lifecycle | Scheduled upstream EOL |
+|---|---|---|
+| 3.10 | security | 2026-10 |
+| 3.11 | security | 2027-10 |
+| 3.12 | security | 2028-10 |
+| 3.13 | bugfix | 2029-10 |
+| 3.14 | bugfix | 2030-10 |
+
+The no-constraint fallback is **Python 3.12**. Scanner base images use `python:<family>-slim-bookworm`.
+<!-- generated:python-runtime-policy:end -->
+
+Do not change the fallback just because a newer family exists. Before adding
+or removing a family, verify the pinned Poetry, uv, pip, pip-tools, and helper
+versions on `linux/amd64` and `linux/arm64`, then review lifecycle evidence.
+Python 3.10 must be reviewed for removal by its scheduled October 2026 EOL.
+Run `python3 scripts/sync-python-runtime-policy.py` to check documentation
+drift, or add `--write` after an intentional policy change.
+
 Supported pairs and their detection, exact scan inputs, constraints, scanner
 argv/decoder, optional mutation contract, and intended changed paths come from
 the explicit built-in catalog in `app/internal/ecosystems/catalog`. Concrete
@@ -108,6 +131,9 @@ bounded 12-minute case timeouts. It categorizes failures as `infrastructure`,
 
 Create a reviewed matrix from `app/acceptance/matrix.example.yaml`. Include one
 case for every supported runtime, package manager, lock format, and platform.
+The checked-in example must cover the oldest and newest catalog runtime for
+Poetry, uv, pip-tools, and requirements; its unit contract fails when those
+boundary profiles drift.
 The fixture must contain at least one outdated dependency so scan creates a
 snapshot. Set `min_release_age_days` to a positive value only when that exact
 tool version implements the gate; otherwise use zero and keep the profile
