@@ -90,6 +90,8 @@ Every adapter exposes identity plus only the capabilities it implements:
 - constraints parsing and operator-profile validation;
 - embedded toolchain and scanner specifications;
 - structured candidate decoding;
+- direct/transitive/unknown ownership plus optional authoritative publication
+  and yanked metadata;
 - optional full and candidate-bound mutation specifications;
 - intended changed paths;
 - optional verification-command mapping.
