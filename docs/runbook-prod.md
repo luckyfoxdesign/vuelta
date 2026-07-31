@@ -5,7 +5,10 @@
 
 Operational reference for deploying `vuelta`.
 
-Production routing/TLS for `vuelta.luckyfox.design` is provided by the external `dev/traefik-apps` project; the app connects to its shared network via Docker Compose/Traefik labels rather than running its own nginx.
+Production routing/TLS remains owned by each existing environment. Some
+projects use the external `dev/traefik-apps` project; others use Nginx with a
+fixed Docker DNS upstream. Vuelta deploy does not edit either proxy or a
+managed project.
 
 All commands run on `[your-server-alias]` as `[user]`. VPS project path: `[~/project-path]`.
 
@@ -60,12 +63,10 @@ docker compose run --rm build
 make build-linux
 ```
 
-For a scheduler release, install the matching `vuelta-linux-amd64` and
-`vuelta-scheduler-linux-amd64` artifacts together. Review
-`deploy/vuelta.service`, `deploy/vuelta.timer`, and the scheduler's explicit
-`--failure-policy` and `--findings-policy` before enabling the timer. The
-scheduler must invoke one JSON scan and one confirmed JSON update per ready
-snapshot; do not replace it with a shell parser or a hidden batch command.
+Install the matching `vuelta-linux-amd64` binary. The legacy
+`vuelta-scheduler-linux-amd64` is needed only when its compatibility surface
+is intentionally used. Review `deploy/vuelta.service`, `deploy/vuelta.timer`,
+and `deploy/vuelta-deploy-worker.{service,timer}` before enabling timers.
 
 The Vuelta repository ships static CLI binaries and has no
 `compose.prod.yml`. Production projects managed by Vuelta must run their own
@@ -81,52 +82,106 @@ Then:
 - If the change adds env variables: document them in `.env.example` and add real values to the server `.env` before deploying code that requires them.
 - If the change includes migrations: confirm a fresh backup exists (see Backup / Restore).
 
-## Verified Production Deploy
+## Zero-Edit Production Deploy
 
-Do not deploy from a server checkout with `git pull`, rebuild an image on the
-server, or select an image tag. The production worker accepts a CI-delivered
-candidate only when its signed queue record or signed annotated tag and signed
-manifest match the candidate ID, project, commit SHA, image digest, and
-manifest digest.
+Do not deploy from a server checkout with `git pull`, build an application
+image on the server, or modify an application's workflow, Dockerfile, Compose,
+`.env`, Nginx, or Traefik configuration for Vuelta. The only project inventory
+is the existing machine-owned `workspaces[]` list.
 
-1. Install `deploy/vuelta-deploy-worker.service` and
-   `deploy/vuelta-deploy-worker.timer` with a dedicated `vuelta-deploy` user.
-   Its state, queue, and manifest directories must be `0700`; their files must
-   be `0600`. The worker has public Ed25519 verification keys in
-   `/etc/vuelta/config.yaml`; private signing keys remain in CI/delivery.
-2. Configure one allowlisted image repository, fixed Compose file/service,
-   HTTPS (or loopback HTTP) health URL, and smoke URL per project. The service
-   image must be `${VUELTA_IMAGE}`.
-3. Enable the timer. It runs `vuelta deploy worker /etc/vuelta/config.yaml`,
-   pulls only `repository@sha256:<candidate-digest>`, saves the current
-   RepoDigest as its rollback target, then performs health and smoke checks.
+Provision the central release boundary once:
 
-For a manual, read-only check, inspect the service/timer and the secret-free
-worker status records. Do not print the production config or `.env`:
+1. Publish Vuelta's `.github/workflows/vuelta-release-engine.yml` in the
+   allowlisted central repository. Give that workflow a read-only
+   `VUELTA_SOURCE_READ_TOKEN` for the exact source repositories whose check
+   suites it may verify and whose commits it may check out. Existing project CI
+   must report at least one successful check on the exact SHA. The source token
+   is absent while project build code runs; the workflow's built-in
+   `GITHUB_TOKEN` publishes only to the central GHCR package.
+2. Build and publish `deploy/gateway.Dockerfile`, then record its immutable
+   `repository@sha256:<digest>` in `deploy.gateway_image`.
+3. In the protected machine config, enable deploy and set all four
+   `github_actions` release fields: repository, workflow, ref, and registry
+   user. Set only the credential variable name in
+   `github_actions.token_env`; put the actual credential in the systemd
+   service environment, never YAML.
+4. Confirm `docker.developer` attests the exact production Docker socket and
+   daemon identity. The deploy path uses that reviewed boundary and ignores
+   ambient Docker context, credential-helper, proxy, and TLS settings.
+
+No onboarding command is required. Before enabling unattended sync, discover
+each exact configured root read-only:
 
 ```bash
-ssh [your-server-alias] "systemctl status vuelta-deploy-worker.timer --no-pager"
-ssh [your-server-alias] "journalctl -u vuelta-deploy-worker.service -n 50 --no-pager"
+vuelta --config /etc/vuelta/config.yaml deploy plan PROJECT
+vuelta --config /etc/vuelta/config.yaml deploy status PROJECT
 ```
 
-The worker transitions candidate state through `pending`, `running`,
-`healthy`, `failed`, or `rolled_back`. On any deploy timeout, failed health or
-smoke check, or a restart while `running`, it deploys the saved previous digest
-and repeats the health check. Alerts carry only project, candidate ID, status,
-and image digest.
+`deploy plan` reads only root Git/Compose metadata and reports
+`Repository writes: none`. Fix ambiguities in the project's normal design;
+do not introduce Vuelta-specific configuration there. Typical safe blockers
+are multiple conflicting build contexts, missing HTTP health identity, more
+than one candidate proxy network, an external companion without a health
+check, or unavailable immutable image provenance.
+
+Install `deploy/vuelta-deploy-worker.service` and its timer under a dedicated
+unprivileged account. Replace `/srv/projects` in `ReadOnlyPaths` with the exact
+workspace parent directories; keep `/var/lib/vuelta` as the only writable
+state. The timer runs this one complete operation:
+
+```bash
+vuelta --no-input --config /etc/vuelta/config.yaml deploy sync --json
+```
+
+For each remote branch head, sync dispatches exactly one central GitHub build
+for the exact source repository and commit. After the immutable OCI-labelled
+image is ready, the server:
+
+1. checks free memory/disk and the existing proxy network;
+2. saves the running immutable digest;
+3. starts the candidate through a generated Compose overlay under Vuelta's
+   private state directory;
+4. waits for Docker/HTTP health;
+5. atomically switches the Vuelta gateway and smoke-checks the route;
+6. drains the prior web slot and replaces private companions sequentially.
+
+Existing Nginx keeps its stable Docker DNS upstream. Vuelta moves that identity
+to its gateway without editing Nginx. Existing Traefik keeps its project
+labels; Vuelta creates a separately owned, higher-priority gateway router from
+an allowlist of the already-running router's rule, entrypoint, and TLS fields.
+
+Inspect bounded status without printing the protected config or any `.env`:
+
+```bash
+systemctl status vuelta-deploy-worker.timer --no-pager
+journalctl -u vuelta-deploy-worker.service -n 50 --no-pager
+vuelta --config /etc/vuelta/config.yaml deploy status PROJECT
+```
+
+Durable SQLite release states include discovery, build, ready, preflight,
+candidate health, switched, deployed, blocked, failed, and rolled back. A
+repeated timer invocation resumes known state and never dispatches another
+build for the same project and source commit.
 
 ## Rollback
 
-Automatic rollback is the normal path. If it reports `failed` because the
-previous digest is unavailable or unhealthy, stop further candidate delivery,
-preserve `/var/lib/vuelta/deploy-state/` for investigation, and use the
-project's separately approved break-glass adapter to deploy the recorded
-`previous_digest`. Verify health before accepting another candidate. Never use
-`git checkout`, a mutable tag, or a server-side image build as rollback.
+Automatic rollback is the normal path after a candidate health or route smoke
+failure. Vuelta restores the saved gateway target and starts the previous
+immutable digest if needed. An operator can request the same recorded target:
 
-Database migrations are not part of this worker. Run them only through a
-separately approved migration adapter with a current backup, proven
-reversibility, and a documented data rollback plan.
+```bash
+vuelta --config /etc/vuelta/config.yaml deploy rollback PROJECT
+```
+
+If the previous digest is unavailable or unhealthy, stop further release
+synchronization and preserve `/var/lib/vuelta` for investigation. Never use a
+mutable tag, `git checkout`, or a server-side build as rollback.
+
+Changed conventional migration paths create a one-time, expiring approval
+subject bound to the exact project, commit, image digest, and paths. Approval
+alone does not execute repository code: the release remains blocked until a
+separately reviewed migration adapter, current backup, proven reversibility,
+and data rollback plan exist.
 
 ## Backup / Restore
 
