@@ -65,8 +65,10 @@ make build-linux
 
 Install the matching `vuelta-linux-amd64` binary. The legacy
 `vuelta-scheduler-linux-amd64` is needed only when its compatibility surface
-is intentionally used. Review `deploy/vuelta.service`, `deploy/vuelta.timer`,
-and `deploy/vuelta-deploy-worker.{service,timer}` before enabling timers.
+is intentionally used. Install `vuelta-telegram-bridge-linux-amd64` only when
+the optional Telegram control surface is enabled. Review `deploy/vuelta.service`,
+`deploy/vuelta.timer`, `deploy/vuelta-deploy-worker.{service,timer}`, and
+`deploy/vuelta-telegram-bridge.service` before enabling units.
 
 The Vuelta repository ships static CLI binaries and has no
 `compose.prod.yml`. Production projects managed by Vuelta must run their own
@@ -162,6 +164,47 @@ Durable SQLite release states include discovery, build, ready, preflight,
 candidate health, switched, deployed, blocked, failed, and rolled back. A
 repeated timer invocation resumes known state and never dispatches another
 build for the same project and source commit.
+
+## Telegram Bridge
+
+The Telegram bridge is optional and is not part of Vuelta core. It shares only
+the protected SQLite contract and must not receive a Docker group, project
+checkout, GitHub token, GHCR token, or application credentials.
+
+1. Copy `deploy/vuelta-telegram-bridge.env.example` to
+   `/etc/vuelta/telegram-bridge.env`, replace its placeholders locally, set
+   mode `0600`, and keep it owned by the service account. Never print or commit
+   that file.
+2. Install `vuelta-telegram-bridge-linux-amd64` as
+   `/usr/local/bin/vuelta-telegram-bridge`.
+3. Keep `/var/lib/vuelta` and `history.db` owned by the same unprivileged user
+   used by Vuelta's state-writing worker. The database remains mode `0600`.
+4. Review `deploy/vuelta-telegram-bridge.service`. Its Docker socket and
+   project paths are inaccessible, and only `/var/lib/vuelta` is writable.
+5. Enable the service only after `vuelta commands consume` is scheduled by a
+   separate trusted Vuelta unit. The bridge queues requests but never executes
+   them itself.
+
+```bash
+systemctl enable --now vuelta-telegram-bridge.service
+systemctl status vuelta-telegram-bridge.service --no-pager
+journalctl -u vuelta-telegram-bridge.service -n 50 --no-pager
+```
+
+The allowed interface is one exact private chat and user. `/status` and
+`/details` read only bounded structured events. `/scan`, `/update`, `/deploy`,
+and `/rollback` enqueue closed typed requests. Migration buttons are bound to
+one delivered Telegram message and one pending approval ID; approval does not
+execute a migration or remove the existing deployment block.
+
+To disable Telegram without affecting Vuelta operations:
+
+```bash
+systemctl disable --now vuelta-telegram-bridge.service
+```
+
+Pending outbox rows remain durable and core scan/update/deploy behavior is
+unchanged.
 
 ## Rollback
 

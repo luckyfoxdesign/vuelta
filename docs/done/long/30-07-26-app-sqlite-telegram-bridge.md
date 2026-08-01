@@ -1,3 +1,6 @@
+**Commits:**
+- app `e791010` — "feat: add SQLite Telegram bridge"
+
 ---
 type: task
 status: todo
@@ -11,7 +14,9 @@ area:
   - queue
   - operations
 related_code:
-  - app/internal/notify
+  - app/cmd/vuelta-telegram-bridge
+  - app/internal/history
+  - app/internal/telegrambridge
   - app/internal/logging
   - app/internal/config
   - app/deploy
@@ -19,7 +24,7 @@ related_code:
   - app/PROJECT_MAP.md
 related_docs:
   - docs/done/long/30-07-26-app-resource-conscious-update-workflow.md
-  - docs/backlog/todo/30-07-26-app-github-built-blue-green-deploy.md
+  - docs/done/long/30-07-26-app-github-built-blue-green-deploy.md
 source:
   kind: discussion
 ---
@@ -256,25 +261,25 @@ never forwards an unrestricted local log file.
 
 ## Definition of done
 
-- [ ] Scan, update, deploy and rollback contain no direct Telegram API calls.
-- [ ] Vuelta atomically records operation events and outbox rows in SQLite.
-- [ ] The separate bridge sends and edits Telegram messages from committed
+- [x] Scan, update, deploy and rollback contain no direct Telegram API calls.
+- [x] Vuelta atomically records operation events and outbox rows in SQLite.
+- [x] The separate bridge sends and edits Telegram messages from committed
       outbox rows.
-- [ ] Telegram delivery failure cannot fail or repeat a Vuelta operation.
-- [ ] Incoming commands create only closed typed queue records.
-- [ ] The bridge has no Docker, GitHub, GHCR or project-checkout access.
-- [ ] Only the exact configured private chat and user can request
+- [x] Telegram delivery failure cannot fail or repeat a Vuelta operation.
+- [x] Incoming commands create only closed typed queue records.
+- [x] The bridge has no Docker, GitHub, GHCR or project-checkout access.
+- [x] Only the exact configured private chat and user can request
       state-changing actions.
-- [ ] Migration approval is one-time, expires and is bound to the exact
+- [x] Migration approval is one-time, expires and is bound to the exact
       project, commit, image digest and migration set.
-- [ ] Ambiguous free-form text cannot approve a release.
-- [ ] Duplicate updates, callbacks and retries cannot duplicate commands or
+- [x] Ambiguous free-form text cannot approve a release.
+- [x] Duplicate updates, callbacks and retries cannot duplicate commands or
       approvals.
-- [ ] Telegram shows concise progress, success, failure and approval messages
+- [x] Telegram shows concise progress, success, failure and approval messages
       without unlimited raw logs.
-- [ ] `/details` returns only bounded redacted information.
-- [ ] Bot tokens and production secrets never enter SQLite or logs.
-- [ ] Docker test, race and lint checks pass.
+- [x] `/details` returns only bounded redacted information.
+- [x] Bot tokens and production secrets never enter SQLite or logs.
+- [x] Docker test, race and lint checks pass.
 
 ## Out of scope
 
@@ -298,3 +303,5 @@ never forwards an unrestricted local log file.
 5. Enable update/deploy commands.
 6. Enable migration approvals only after rejection, expiry and rollback drills
    pass.
+
+[Short summary](../short/30-07-26-app-sqlite-telegram-bridge.md)
