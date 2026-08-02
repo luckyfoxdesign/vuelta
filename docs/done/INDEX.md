@@ -3,6 +3,7 @@
 
 ## app
 - 2026-08-01 · [Verify profile 01 — generate the hardened verification Compose service](short/01-08-26-app-verify-profile-01-generate-hardened-compose.md)
+- 2026-08-01 · [Verify profile 02 — give `.vuelta.yaml` a path from scan_only to ready](short/01-08-26-app-verify-profile-02-project-local-promotion.md)
 - 2026-07-30 · [GitHub-Built Zero-Edit Blue-Green Deployment](short/30-07-26-app-github-built-blue-green-deploy.md)
 - 2026-07-30 · [Resource-conscious Update Workflow With GitHub Actions](short/30-07-26-app-resource-conscious-update-workflow.md)
 - 2026-07-30 · [SQLite-backed Telegram bridge](short/30-07-26-app-sqlite-telegram-bridge.md)
