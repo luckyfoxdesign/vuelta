@@ -3,6 +3,7 @@
 
 ## app
 - 2026-08-03 · [Harden the CLI-only local update flow](short/03-08-26-app-cli-local-update-smoke.md)
+- 2026-08-03 · [Filter No-Op Package Update Candidates](short/03-08-26-app-filter-noop-package-candidates.md)
 - 2026-08-03 · [Enforce the Project and Machine Config Boundary](short/03-08-26-app-project-machine-config-boundary.md)
 - 2026-08-03 · [Resolve Project Stack Drift Entirely Through the CLI](short/03-08-26-app-project-stack-drift-cli-resolution.md)
 - 2026-08-03 · [Make Real-Project Local Update Genuinely CLI-Only](short/03-08-26-app-real-project-local-update-cli-only.md)
