@@ -69,6 +69,30 @@ CLI bounded-перечисляет `<target>/.vuelta/snapshots/`; `--snapshot ID
 plan внутри того же target и не может перенаправить filesystem authority.
 Newest invalid/stale/expired plan не вызывает fallback на старый.
 
+## Граница project и machine config
+
+В обычном project-local потоке (`scan`, `project verify init`, `update local`)
+effective config собирается для одного exact target:
+
+| Источник | Владеет |
+|---|---|
+| `<target>/.vuelta.yaml` | всей workspace policy: identity стека и package manager, verification, Git/workflow intent, project allowlists и image intent |
+| default machine `config.yaml` | Docker trust, state, egress, update/security defaults, credentials-by-variable-name и toolchain profiles |
+
+У совпавшей по canonical path legacy-записи `machine.workspaces[]` учитывается
+только machine-owned `toolchain_profile`. Её name, stack, package manager,
+verification и остальные project-поля не подменяют `.vuelta.yaml` и не
+порождают warnings. Legacy `machine.git.allowed_changed_paths` также не
+используется как fallback: project allowlist обязан находиться в
+`.vuelta.yaml`, тогда как `git.push_mode` остаётся machine-owned. Переданный
+target и `<target>/.vuelta.yaml` должны точно совпадать; CLI не ищет project
+config в родительских каталогах.
+
+Project-local команды читают machine config без side effects: они не
+мигрируют и не переписывают его. Legacy schema требует отдельного reviewed
+`vuelta config migrate`. В JSON project selection имеет `scope: project`,
+`path` выбранного `.vuelta.yaml` и отдельный `machine_config` authority path.
+
 Лакмус для любой новой проверки: *«если она сработает ложно, сломается ли
 `vuelta scan -p project` на честном проекте?»* Если да — проверка переезжает
 в update-путь или становится warning.

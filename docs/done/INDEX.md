@@ -3,6 +3,7 @@
 
 ## app
 - 2026-08-03 · [Harden the CLI-only local update flow](short/03-08-26-app-cli-local-update-smoke.md)
+- 2026-08-03 · [Enforce the Project and Machine Config Boundary](short/03-08-26-app-project-machine-config-boundary.md)
 - 2026-08-01 · [Verify profile 01 — generate the hardened verification Compose service](short/01-08-26-app-verify-profile-01-generate-hardened-compose.md)
 - 2026-08-01 · [Verify profile 02 — give `.vuelta.yaml` a path from scan_only to ready](short/01-08-26-app-verify-profile-02-project-local-promotion.md)
 - 2026-08-01 · [Verify profile 03 — pin the script body against silent drift](short/01-08-26-app-verify-profile-03-pin-script-body.md)
