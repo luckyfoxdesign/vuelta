@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-08-04 · [Review Project Stack Drift CLI Resolution](short/04-08-26-app-review-project-stack-drift-cli-resolution.md)
 - 2026-08-03 · [Harden the CLI-only local update flow](short/03-08-26-app-cli-local-update-smoke.md)
 - 2026-08-03 · [Filter No-Op Package Update Candidates](short/03-08-26-app-filter-noop-package-candidates.md)
 - 2026-08-03 · [Enforce the Project and Machine Config Boundary](short/03-08-26-app-project-machine-config-boundary.md)
