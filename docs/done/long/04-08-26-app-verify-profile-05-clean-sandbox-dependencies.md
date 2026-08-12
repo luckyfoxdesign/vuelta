@@ -1,6 +1,9 @@
+**Commits:**
+- app `c5bb5c7` — "feat: prepare clean verification dependencies"
+
 ---
 type: task
-status: todo
+status: wip
 project: app
 created: 2026-08-04
 area:
@@ -14,18 +17,19 @@ related_code:
   - app/internal/configinit/verify.go
   - app/internal/pipeline/pipeline.go
   - app/internal/testrunner/testrunner.go
+  - app/internal/verificationprep/verificationprep.go
 related_docs:
   - docs/done/long/01-08-26-app-verify-profile-01-generate-hardened-compose.md
   - docs/done/long/01-08-26-app-verify-profile-02-project-local-promotion.md
-  - docs/wip/04-08-26-app-review-project-stack-drift-cli-resolution.md
+  - docs/done/long/04-08-26-app-review-project-stack-drift-cli-resolution.md
 source:
   kind: observation
 ---
 
 # Make generated verification runnable in a clean tracked-files-only sandbox
 
-**Status:** todo, not started
-**Last checked:** 2026-08-04
+**Status:** implemented, awaiting completion
+**Last checked:** 2026-08-12
 
 ## Goal
 
@@ -93,20 +97,40 @@ normalization, and Docker-only toolchain resolution.
 
 ## Definition Of Done
 
-- [ ] A profile produced by `vuelta project verify init` can run its approved
+- [x] A profile produced by `vuelta project verify init` can run its approved
       package build/test command in a clean tracked-files-only sandbox.
-- [ ] The workflow does not read or copy host `node_modules`, `.env` files, or
+- [x] The workflow does not read or copy host `node_modules`, `.env` files, or
       credential stores into the sandbox.
-- [ ] Dependency preparation is lockfile-, platform-, toolchain-, and
+- [x] Dependency preparation is lockfile-, platform-, toolchain-, and
       snapshot-bound and uses the configured egress boundary.
-- [ ] Lifecycle scripts remain fail-closed without explicit authorization.
-- [ ] Docker-only updates and package updates use the same documented
+- [x] Lifecycle scripts remain fail-closed without explicit authorization.
+- [x] Docker-only updates and package updates use the same documented
       verification dependency contract.
-- [ ] Preparation failure, timeout, and command failure have distinct bounded
+- [x] Preparation failure, timeout, and command failure have distinct bounded
       CLI diagnostics and leave the real checkout unchanged.
-- [ ] Regression tests cover success, stale inputs, denied egress, denied
+- [x] Regression tests cover success, stale inputs, denied egress, denied
       scripts, timeout/cancellation, and cleanup.
-- [ ] Full Docker tests, race tests, lint, and a real CLI scan/update pass.
+- [x] Full Docker tests, race tests, lint, and a real CLI scan/update pass.
+
+## Implementation Result
+
+The pipeline now owns an explicit dependency-preparation stage between the
+post-update security check and offline verification. The stage uses the exact
+snapshot-selected toolchain, the managed registry egress boundary, and
+adapter-owned frozen install argv. npm and pnpm lifecycle scripts are always
+disabled. Admitted manifest, lock, and reviewed manager-config hashes are
+checked again after preparation; workspace/local-path inputs fail closed.
+
+Hybrid Docker-owned projects derive this dependency contract from their
+approved verification argv, so their Node manifest, lockfile, platform,
+toolchain, preparation policy, and script approval all participate in
+snapshot staleness validation even when package updates are not enabled.
+
+On 2026-08-12, the rebuilt Darwin CLI completed a full scan and
+`update local --dry-run` against the clean `dev/donotremindme/landing`
+repository. Snapshot `qdmbeN6J64eY1kJntLj9oA` prepared npm dependencies,
+passed `npm run build`, reported `tests: passed`, and created no commit or
+push. The real worktree remained clean.
 
 ## Related
 
@@ -115,4 +139,6 @@ normalization, and Docker-only toolchain resolution.
 - Promotion implementation:
   `docs/done/long/01-08-26-app-verify-profile-02-project-local-promotion.md`
 - Discovery task:
-  `docs/wip/04-08-26-app-review-project-stack-drift-cli-resolution.md`
+  `docs/done/long/04-08-26-app-review-project-stack-drift-cli-resolution.md`
+
+[Short summary](../short/04-08-26-app-verify-profile-05-clean-sandbox-dependencies.md)
