@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-11-25 · [Verify SM-04 Phase 2 In Docker And Check The File Budget](short/25-11-26-app-vulnerability-focus-02-phase2-docker-verification.md)
 - 2026-08-04 · [Review Project Stack Drift CLI Resolution](short/04-08-26-app-review-project-stack-drift-cli-resolution.md)
 - 2026-08-04 · [Make Clean-Sandbox Verification Dependencies Runnable](short/04-08-26-app-verify-profile-05-clean-sandbox-dependencies.md)
 - 2026-08-03 · [Harden the CLI-only local update flow](short/03-08-26-app-cli-local-update-smoke.md)
