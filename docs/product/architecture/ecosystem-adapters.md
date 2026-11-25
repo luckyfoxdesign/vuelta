@@ -120,6 +120,18 @@ rescanned; any failure leaves the host files untouched. Transitive-only
 findings are reported as `needs_parent_upgrade` because Bun cannot pin one
 transitive version without overrides.
 
+For npm transitive repairs, the adapter supplies preparation argv that
+temporarily installs the exact target as a direct dependency, with
+`--package-lock-only --ignore-scripts --save-exact`. Core saves and restores
+the original manifest bytes within the private copy, then runs a second
+scripts-disabled lock-only install to reconcile the lock with the original
+parent requirements. The final manifest must remain byte-identical. A rescan
+that still reports the original transitive finding returns
+`needs_parent_upgrade`, including when a vulnerable nested copy survives next
+to the target version. No candidate files return to the project in that case.
+An accepted candidate must contain the exact target, remove the original
+finding, and introduce no findings absent from the baseline scan.
+
 Retry on a vulnerable candidate (decision 2026-11-25): the first target is the
 lowest version that closes every original finding, but that version can carry a
 finding of its own. When the only problem of a candidate is new findings in the
