@@ -44,7 +44,7 @@ loading.
 |---|---|---|---|---|---|
 | `node/npm` | `package.json` + `package-lock.json` | `.npmrc` | `npm-v2`, `npm-v3` | installed `ncu`; supported | candidate-bound `ncu`, then `npm install`; both input files |
 | `node/pnpm` | `package.json` + `pnpm-lock.yaml` | `.npmrc`, `pnpm-workspace.yaml` | `pnpm-v6`, `pnpm-v9` | installed `pnpm`; supported | `pnpm update --lockfile-only`; both input files |
-| `node/bun` | `package.json` + `bun.lock` | `.npmrc`, `bunfig.toml` | `bun-text` | unavailable before Docker | no safe scan/update capability; both input files remain the future change policy |
+| `node/bun` | `package.json` + `bun.lock` | `.npmrc`, `bunfig.toml` | `bun-text` | unavailable before Docker | no scan/update capability; `vuelta fix` only: native `bun install --lockfile-only --ignore-scripts` in `bun-fix.Dockerfile`; both input files |
 | `python/poetry` | `pyproject.toml` + `poetry.lock` | `poetry.toml` | `poetry-v2` | installed Poetry; unavailable | candidate-bound `poetry add`; both input files |
 | `python/uv` | `pyproject.toml` + `uv.lock` | none | `uv-v1` | installed `uv`; unavailable | candidate-bound `uv add --no-sync`; both input files |
 | `python/pip-tools` | detect `requirements.in`; scan requires `requirements.in` + `requirements.txt` | `pip.conf` | `requirements` | `vuelta-pip-tools-scan`; unavailable | exact-pin rewrite + `pip-compile`; both input files |
@@ -97,9 +97,28 @@ Every adapter exposes identity plus only the capabilities it implements:
 - optional verification-command mapping.
 
 `python/requirements` deliberately has no mutation capability. `node/bun`
-deliberately has no scanner, decoder, toolchain, or mutation capability until a
-proxy-compatible scanner with stable structured output exists. Callers detect
-these absences through typed fail-closed capability errors.
+deliberately has no scanner, decoder, update toolchain, or update mutation
+capability until a proxy-compatible scanner with stable structured output
+exists. Callers detect these absences through typed fail-closed capability
+errors.
+
+### Vulnerability repair (`vuelta fix`)
+
+Decision (2026-11-25): `fix` supports `node/bun` for direct dependencies.
+Repair does not need a candidate scanner: the exact target version comes from
+the advisory's `fixed_versions`, within the current major, so `ncu` is never
+run under Bun. Repair is a separate `FixProvider` capability, admitted by
+`toolchain.ValidateRepairSupport`; only `fix` sets `configinit.Input.Repair`.
+`scan`, `update`, `init` and snapshots keep `ValidateManagerSupport` and still
+reject Bun with the `candidate-scanner` capability error.
+
+For Bun the mutation is the manifest rewrite plus
+`bun install --lockfile-only --ignore-scripts`, run in `bun-fix.Dockerfile`
+(pinned `oven/bun:<packageManager version>`, user `10001:10001`) behind the
+mandatory egress proxy. The lockfile is then re-inspected, and the candidate is
+rescanned; any failure leaves the host files untouched. Transitive-only
+findings are reported as `needs_parent_upgrade` because Bun cannot pin one
+transitive version without overrides.
 
 ## Security ownership
 

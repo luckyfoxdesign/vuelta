@@ -76,3 +76,7 @@ docker compose run --rm build
 
 <!-- generated:start backlog -->
 <!-- generated:end backlog -->
+
+## Server Maintenance Backlog
+
+[server-maintenance](docs/backlog/todo/server-maintenance/README.md) — план SM-01–SM-10, задачи и межпроектные зависимости.

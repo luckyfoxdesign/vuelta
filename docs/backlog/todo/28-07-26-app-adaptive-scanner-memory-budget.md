@@ -21,7 +21,7 @@ related_code:
   - app/cmd/vuelta/scan.go
   - app/config.example.yaml
 related_docs:
-  - docs/wip/28-07-26-app-pnpm-candidate-scan-timeout.md
+  - docs/done/long/28-07-26-app-pnpm-candidate-scan-timeout.md
   - docs/done/long/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md
 source:
   kind: discussion
@@ -29,8 +29,8 @@ source:
 
 # Add A Daemon-Aware Scanner Memory Budget
 
-**Status:** todo, not started
-**Last checked:** 2026-07-28
+**Status:** deferred, not started
+**Last checked:** 2026-07-29
 
 ## Goal
 
@@ -61,6 +61,21 @@ misleading:
 The resource decision must remain machine-owned. Repository files and
 package-manager configuration must not be able to increase scanner memory,
 parallelism, or the global Vuelta budget.
+
+## Decision
+
+Defer implementation until fixed, reviewed per-manager limits prove
+insufficient in additional real-world cases. The immediate pnpm correction is
+already complete: pnpm scanners have a 2 GiB hard limit and an owned two-minute
+deadline, and the pinned `gperdomor-oss-pnpm-workspace` case completes in about
+30 seconds.
+
+An adaptive policy is not currently justified by the observed failure. It
+would introduce a new cross-process allocation protocol, stale-allocation
+recovery, daemon-capacity policy, headroom accounting and additional failure
+classification. Those mechanisms have enough concurrency and lifecycle edge
+cases that they should be implemented only when evidence shows the simpler
+bounded manager profiles are no longer adequate.
 
 ## Implementation Steps
 
@@ -116,6 +131,6 @@ parallelism, or the global Vuelta budget.
 ## Related
 
 - Immediate pnpm correction:
-  `docs/wip/28-07-26-app-pnpm-candidate-scan-timeout.md`
+  `docs/done/long/28-07-26-app-pnpm-candidate-scan-timeout.md`
 - Cleanup guardian:
   `docs/done/long/28-07-26-app-scan-timeout-leaves-docker-egress-orphans.md`
