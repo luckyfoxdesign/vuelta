@@ -9,14 +9,14 @@ labels:
 
 # Server maintenance — безопасное обслуживание сервера и приложений
 
-Общая метка `server-maintenance`; ID SM-01–SM-10 обозначают этапы, а не priority. У SM-06 три существующие подзадачи. SM-02 остаётся в WIP; остальные задачи не начаты.
+Общая метка `server-maintenance`; ID SM-01–SM-10 обозначают этапы, а не priority. У SM-06 три существующие подзадачи. SM-04 закрыта 2026-11-25; состояния остальных этапов определяются их задачами.
 
 | ID | Задача | Владелец | Зависимости |
 |---|---|---|---|
 | [SM-01](../../../../../traefik-apps/docs/backlog/todo/server-maintenance/24-11-26-server-maintenance-inventory.md) | Инвентарь сервера и приложений | traefik-apps | нет |
 | [SM-02](../../../../../traefik-apps/docs/wip/23-11-26-backup-full-restore-drill.md) | Проверка восстановления бэкапов | traefik-apps | нет |
 | [SM-03](../../../../../traefik-apps/docs/backlog/todo/server-maintenance/24-11-26-server-maintenance-host-container-monitoring.md) | Мониторинг хоста и контейнеров | traefik-apps | SM-01 |
-| [SM-04](03-10-26-app-vulnerability-focus.md) | Vuelta: JSON/CI, fix и сокращение функций | vuelta | нет |
+| [SM-04](../../../done/long/03-10-26-app-vulnerability-focus.md) | Vuelta: JSON/CI, fix и сокращение функций | vuelta | нет |
 | [SM-05](../../../../../maintenance-worker-workspace/docs/backlog/todo/server-maintenance/03-10-26-app-03-self-hosted-renovate.md) | Renovate с ручным merge на пилоте | maintenance-worker-workspace | SM-07 |
 | [SM-06a](../../../../../maintenance-worker-workspace/docs/backlog/todo/server-maintenance/03-10-26-app-05-renovate-failures-to-issues.md) | Красные Renovate PR → Issues | maintenance-worker-workspace | SM-05 |
 | [SM-06b](../../../../../maintenance-worker-workspace/docs/backlog/todo/server-maintenance/03-10-26-app-06-routine-fix-flow.md) | Fix routine и безопасный PR | maintenance-worker-workspace | SM-06a, SM-07 |
