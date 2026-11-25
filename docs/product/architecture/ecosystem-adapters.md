@@ -120,6 +120,20 @@ rescanned; any failure leaves the host files untouched. Transitive-only
 findings are reported as `needs_parent_upgrade` because Bun cannot pin one
 transitive version without overrides.
 
+Retry on a vulnerable candidate (decision 2026-11-25): the first target is the
+lowest version that closes every original finding, but that version can carry a
+finding of its own. When the only problem of a candidate is new findings in the
+same package, `fix` takes the lowest version strictly above the current target,
+inside the same major, from those findings' own `fixed_versions` and builds a
+fresh candidate from the untouched project. Any new finding in another package,
+a finding without such a version, or a remaining original finding rejects the
+candidate without retry. There is deliberately no attempt cap: each target is
+strictly higher and bound to one major, so the chain is finite, and the run is
+bounded by the command timeout and cancellation. Only an accepted candidate is
+copied back; otherwise the files stay byte-identical. `fix --json` reports the
+version actually written (or last tried on rejection) as `target_version` on
+`fixed` and `skipped` entries.
+
 ## Security ownership
 
 Adapters return immutable data and reviewed argv vectors. They cannot express
