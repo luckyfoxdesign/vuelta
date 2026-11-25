@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-11-25 · [SM-04.1 — Опубликовать фазу 1 и подтвердить скан на GitHub-hosted Ubuntu](short/25-11-26-app-vulnerability-focus-01-publish-phase1-ubuntu-acceptance.md)
 - 2026-11-25 · [Verify SM-04 Phase 2 In Docker And Check The File Budget](short/25-11-26-app-vulnerability-focus-02-phase2-docker-verification.md)
 - 2026-11-25 · [SM-04.3 — Решение по находкам Dependabot в `vuelta fix`](short/25-11-26-app-vulnerability-focus-03-dependabot-fix-decision.md)
 - 2026-11-25 · [SM-04.4 — Приёмка `vuelta fix` на реальных пакетах и образах](short/25-11-26-app-vulnerability-focus-04-fix-real-acceptance.md)
