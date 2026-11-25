@@ -13,6 +13,7 @@
 - 2026-11-25 · [SM-04.10 — `vuelta fix` для транзитивных npm-зависимостей](short/25-11-26-app-vulnerability-focus-10-npm-transitive-fix.md)
 - 2026-11-25 · [SM-04.11 — `vuelta fix`: следующая исправленная версия, если кандидат вносит новую находку](short/25-11-26-app-vulnerability-focus-11-fix-retry-next-fixed-version.md)
 - 2026-11-25 · [SM-04.12 — несколько доверенных Docker-эндпоинтов в машинном конфиге](short/25-11-26-app-vulnerability-focus-12-multi-endpoint-docker-trust-config.md)
+- 2026-11-25 · [SM-04.13 — Фаза 3: убрать старую оркестрацию и обновить документацию](short/25-11-26-app-vulnerability-focus-13-phase3-remove-legacy.md)
 - 2026-08-04 · [Review Project Stack Drift CLI Resolution](short/04-08-26-app-review-project-stack-drift-cli-resolution.md)
 - 2026-08-04 · [Make Clean-Sandbox Verification Dependencies Runnable](short/04-08-26-app-verify-profile-05-clean-sandbox-dependencies.md)
 - 2026-08-03 · [Harden the CLI-only local update flow](short/03-08-26-app-cli-local-update-smoke.md)

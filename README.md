@@ -1,12 +1,12 @@
 # Vuelta Workspace
 
-This repo stores shared LLM context, task docs, and product docs for `vuelta` — a local automation tool that keeps dependencies across git repos updated, tested in Docker, and committed/pushed, with a future web version and landing page.
+This repo stores shared LLM context, task docs, and product docs for `vuelta` — a CLI for vulnerability scanning and conservative repair of dependencies and referenced Docker images. Scheduling, project tests, Git operations and deployment belong to the consumer.
 
 Code repos live as independent git repos inside this workspace:
 
 ```text
 dev/vuelta/
-├── app/          # core tool (CLI/daemon, later a web version)
+├── app/          # vulnerability scan/fix CLI
 ├── landing/       # landing page at vuelta.luckyfox.design
 └── docs/
 ```

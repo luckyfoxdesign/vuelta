@@ -38,6 +38,16 @@ installed-CLI Docker bootstrap и config contract ещё меняются.
 scan) приоритет — прогон `config validate → scan → snapshot load`; ветка
 `update --dry-run` в матрице опциональна до фазы 2.
 
+## Current scope — SM-04.13, 2026-11-25
+
+This task remains relevant for vulnerability scanning and `fix`. Prior package-candidate,
+snapshot/update-dry-run and verification-profile matrix requirements are superseded.
+Use `scan --read-only --json` and fresh isolated repair inputs via the retained
+`app/scripts/real-engine-acceptance.sh` (no matrix argument). Preserve native Linux
+Engine coverage, endpoint identity, resource cleanup and daemon-aware memory limits.
+Ubuntu amd64 read-only acceptance passed in SM-04.1; native arm64 and broader repair/resource
+coverage remain separate requirements. Do not restore scheduler/history/update orchestration.
+
 ## Goal
 
 The real-engine acceptance matrix (`app/scripts/real-engine-acceptance.sh` +

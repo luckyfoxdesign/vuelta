@@ -15,6 +15,12 @@ source:
 
 # Resource-conscious update workflow
 
+> Superseded by [vulnerability focus](vulnerability-focus.md), SM-04.13,
+> 2026-11-25. The following describes the historical update/SQLite/GitHub
+> orchestration, removed from active Vuelta. Scheduling, Git operations,
+> notifications and deployment belong to the consumer. Historical source is
+> recoverable from `pre-vuln-focus`; deployment reference is in `app/attic/`.
+
 ## Decision
 
 Vuelta's normal production update path is a read-only server scan followed by

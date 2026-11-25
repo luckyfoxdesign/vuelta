@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: idea
+status: draft
 project: app
 created: 2026-07-16
 area:
@@ -49,3 +49,7 @@ source:
 ## Traceability
 
 `16-07-26-app-notification-secrets-extended-policy` → F5-MED-007 (deferred scope) → `config.Load` and notifier → parent/ACL policy tests.
+
+## Scope decision — SM-04.13, 2026-11-25
+
+Withdrawn from the active Vuelta scope by [vulnerability focus](../product/architecture/vulnerability-focus.md). Vuelta now exposes scan/fix and configuration helpers. Project verification, scheduled updates, notifications and deployment belong to the consumer (maintenance-worker); deployment reference code is retained in `app/attic/`. Historical requirements below/above do not authorize rebuilding these features in Vuelta.

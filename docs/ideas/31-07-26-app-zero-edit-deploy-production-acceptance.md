@@ -1,6 +1,6 @@
 ---
-type: task
-status: todo
+type: idea
+status: draft
 project: app
 created: 2026-07-31
 area:
@@ -113,3 +113,7 @@ unless every externally routed service has a machine-verifiable health path.
 
 - Implementation: `docs/done/long/30-07-26-app-github-built-blue-green-deploy.md`
 - Runbook: `docs/runbook-prod.md`
+
+## Scope decision — SM-04.13, 2026-11-25
+
+Withdrawn from the active Vuelta scope by [vulnerability focus](../product/architecture/vulnerability-focus.md). Vuelta now exposes scan/fix and configuration helpers. Project verification, scheduled updates, notifications and deployment belong to the consumer (maintenance-worker); deployment reference code is retained in `app/attic/`. Historical requirements below/above do not authorize rebuilding these features in Vuelta.

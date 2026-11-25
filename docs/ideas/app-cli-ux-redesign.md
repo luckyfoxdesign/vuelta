@@ -687,3 +687,7 @@ services и scripts:
 - [GNU Standards for Command Line Interfaces](https://www.gnu.org/prep/standards/standards.html)
 - [Go `flag` package](https://go.dev/pkg/flag/)
 - [Terraform plan/apply workflow](https://developer.hashicorp.com/terraform/cli/commands/plan)
+
+## Scope decision — SM-04.13, 2026-11-25
+
+Withdrawn from the active Vuelta scope by [vulnerability focus](../product/architecture/vulnerability-focus.md). Vuelta now exposes scan/fix and configuration helpers. Project verification, scheduled updates, notifications and deployment belong to the consumer (maintenance-worker); deployment reference code is retained in `app/attic/`. Historical requirements below/above do not authorize rebuilding these features in Vuelta.

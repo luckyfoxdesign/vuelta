@@ -14,7 +14,6 @@ related_code:
   - app/internal/dockerexec
   - app/internal/ecosystem/capabilities.go
   - app/internal/ecosystems/adapters.go
-  - app/internal/updater/snapshot.go
   - app/internal/updater/updater.go
   - app/internal/scancontainer
   - app/internal/runlease
@@ -31,6 +30,16 @@ source:
 
 **Status:** deferred, not started
 **Last checked:** 2026-07-29
+
+## Current scope — SM-04.13, 2026-11-25
+
+This task remains relevant for vulnerability scanning and `fix`. Prior package-candidate,
+snapshot/update-dry-run and verification-profile matrix requirements are superseded.
+Use `scan --read-only --json` and fresh isolated repair inputs via the retained
+`app/scripts/real-engine-acceptance.sh` (no matrix argument). Preserve native Linux
+Engine coverage, endpoint identity, resource cleanup and daemon-aware memory limits.
+Ubuntu amd64 read-only acceptance passed in SM-04.1; native arm64 and broader repair/resource
+coverage remain separate requirements. Do not restore scheduler/history/update orchestration.
 
 ## Goal
 
