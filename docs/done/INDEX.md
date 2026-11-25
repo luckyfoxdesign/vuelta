@@ -6,6 +6,7 @@
 - 2026-11-25 · [SM-04.3 — Решение по находкам Dependabot в `vuelta fix`](short/25-11-26-app-vulnerability-focus-03-dependabot-fix-decision.md)
 - 2026-11-25 · [SM-04.7 — `dockerexec` не работает с OrbStack: multi-call `docker-tools`](short/25-11-26-app-vulnerability-focus-07-dockerexec-orbstack-multicall-cli.md)
 - 2026-11-25 · [SM-04.8 — `vuelta fix` для Bun: поддержка](short/25-11-26-app-vulnerability-focus-08-bun-fix-support.md)
+- 2026-11-25 · [SM-04.9 — `fix`: причина отказа по образам и сохранение формата `package.json`](short/25-11-26-app-vulnerability-focus-09-fix-diagnostics-and-formatting.md)
 - 2026-11-25 · [SM-04.10 — `vuelta fix` для транзитивных npm-зависимостей](short/25-11-26-app-vulnerability-focus-10-npm-transitive-fix.md)
 - 2026-11-25 · [SM-04.11 — `vuelta fix`: следующая исправленная версия, если кандидат вносит новую находку](short/25-11-26-app-vulnerability-focus-11-fix-retry-next-fixed-version.md)
 - 2026-11-25 · [SM-04.12 — несколько доверенных Docker-эндпоинтов в машинном конфиге](short/25-11-26-app-vulnerability-focus-12-multi-endpoint-docker-trust-config.md)
