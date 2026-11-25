@@ -5,6 +5,7 @@
 - 2026-11-25 · [Verify SM-04 Phase 2 In Docker And Check The File Budget](short/25-11-26-app-vulnerability-focus-02-phase2-docker-verification.md)
 - 2026-11-25 · [SM-04.3 — Решение по находкам Dependabot в `vuelta fix`](short/25-11-26-app-vulnerability-focus-03-dependabot-fix-decision.md)
 - 2026-11-25 · [SM-04.4 — Приёмка `vuelta fix` на реальных пакетах и образах](short/25-11-26-app-vulnerability-focus-04-fix-real-acceptance.md)
+- 2026-11-25 · [SM-04.5 — Подтвердить завершение фазы 2 и открыть фазу 3](short/25-11-26-app-vulnerability-focus-05-commit-phase2.md)
 - 2026-11-25 · [SM-04.7 — `dockerexec` не работает с OrbStack: multi-call `docker-tools`](short/25-11-26-app-vulnerability-focus-07-dockerexec-orbstack-multicall-cli.md)
 - 2026-11-25 · [SM-04.8 — `vuelta fix` для Bun: поддержка](short/25-11-26-app-vulnerability-focus-08-bun-fix-support.md)
 - 2026-11-25 · [SM-04.9 — `fix`: причина отказа по образам и сохранение формата `package.json`](short/25-11-26-app-vulnerability-focus-09-fix-diagnostics-and-formatting.md)
