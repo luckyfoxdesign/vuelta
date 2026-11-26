@@ -23,6 +23,7 @@ labels:
 | [SM-06c](../../../../../maintenance-worker-workspace/docs/backlog/todo/server-maintenance/03-10-26-app-07-vulnerability-scan.md) | Ежедневный scan → Issues → fix | maintenance-worker-workspace | SM-04, SM-07 |
 | [SM-07](../../../../../maintenance-worker-workspace/docs/backlog/todo/server-maintenance/24-11-26-app-server-maintenance-project-readiness.md) | Готовность проектов к подключению | maintenance-worker-workspace | SM-01 для реального пилота |
 | [SM-08](../../../done/long/24-11-26-app-server-maintenance-image-digest-scanning.md) | Скан готовых образов по immutable digest — закрыта | vuelta | SM-04 |
+| [SM-08a](../../../done/short/26-11-26-app-server-maintenance-image-scan-live-acceptance.md) | Живая registry-приёмка и поставка CLI — закрыта | vuelta | SM-08 |
 | [SM-09](../../../../../traefik-apps/docs/backlog/todo/server-maintenance/24-11-26-server-maintenance-deploy-rollback-pilot.md) | Пилот деплоя и отката | traefik-apps | SM-01, SM-02, SM-03, SM-07, SM-08 |
 | [SM-10](../../../../../traefik-apps/docs/backlog/todo/server-maintenance/24-11-26-server-maintenance-host-update-runbook.md) | Регламент обновлений ОС, Docker и edge | traefik-apps | SM-01, SM-02, SM-03 |
 

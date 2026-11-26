@@ -124,7 +124,9 @@ managed volume; cache siblings (including Java metadata) live in a writable
 tmpfs. Docker credential discovery points to an empty ephemeral path.
 
 Trivy flags explicitly select `vuln`, `os,library`, full package inventories,
-development dependencies, remote source and platform. Project scanner config
+remote source and platform. Image scans inspect installed packages, including
+installed development packages; the pinned image subcommand does not accept
+the lockfile-oriented `--include-dev-deps` flag. Project scanner config
 and ignore files are replaced with `/dev/null`. The flag meanings follow
 [Trivy's image CLI reference](https://trivy.dev/docs/v0.69/guide/references/configuration/cli/trivy_image/);
 image identity and inventory checks follow its
@@ -137,3 +139,7 @@ identities. They validate scanner argv and parsing without registry access;
 they are not live registry acceptance tests. The production database-cache path
 is also tested with a verified-cache stand-in. Docker test/lint/build checks
 remain the required local verification commands.
+
+Live Linux/amd64 registry acceptance, immutable public fixtures, independent
+artifact checksum verification and the SM-06c handoff are recorded in
+[SM-08a evidence and delivery](image-scan-live-acceptance.md).
