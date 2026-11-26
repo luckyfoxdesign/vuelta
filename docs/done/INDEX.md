@@ -15,6 +15,7 @@
 - 2026-11-25 · [SM-04.12 — несколько доверенных Docker-эндпоинтов в машинном конфиге](short/25-11-26-app-vulnerability-focus-12-multi-endpoint-docker-trust-config.md)
 - 2026-11-25 · [SM-04.13 — Фаза 3: убрать старую оркестрацию и обновить документацию](short/25-11-26-app-vulnerability-focus-13-phase3-remove-legacy.md)
 - 2026-11-25 · [SM-04.14 — Итоговая поставка и Ubuntu scan/fix приёмка](short/25-11-26-app-vulnerability-focus-14-prepare-final-ubuntu-delivery.md)
+- 2026-11-24 · [SM-08 — Скан готовых образов по immutable digest](short/24-11-26-app-server-maintenance-image-digest-scanning.md)
 - 2026-10-03 · [SM-04 — Сфокусировать vuelta на уязвимостях](short/03-10-26-app-vulnerability-focus.md)
 - 2026-08-04 · [Review Project Stack Drift CLI Resolution](short/04-08-26-app-review-project-stack-drift-cli-resolution.md)
 - 2026-08-04 · [Make Clean-Sandbox Verification Dependencies Runnable](short/04-08-26-app-verify-profile-05-clean-sandbox-dependencies.md)
