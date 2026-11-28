@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-11-28 · [Report native Trivy database cache reuse and acquisition](short/28-11-26-app-scanner-database-cache-evidence.md)
 - 2026-11-26 · [SM-08a — Живая registry-приёмка scan image и поставка CLI](short/26-11-26-app-server-maintenance-image-scan-live-acceptance.md)
 - 2026-11-25 · [SM-04.1 — Опубликовать фазу 1 и подтвердить скан на GitHub-hosted Ubuntu](short/25-11-26-app-vulnerability-focus-01-publish-phase1-ubuntu-acceptance.md)
 - 2026-11-25 · [Verify SM-04 Phase 2 In Docker And Check The File Budget](short/25-11-26-app-vulnerability-focus-02-phase2-docker-verification.md)
