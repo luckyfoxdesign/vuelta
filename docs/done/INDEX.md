@@ -3,6 +3,7 @@
 
 ## app
 - 2026-12-06 · [Isolated Docker config hides user-installed buildx, so embedded image builds fall back to the legacy builder](short/06-12-26-app-isolated-docker-config-hides-buildx.md)
+- 2026-12-06 · [Retry Trivy DB download on textual gateway errors without a numeric status](short/06-12-26-app-trivy-db-bad-gateway-unclassified.md)
 - 2026-12-03 · [Repair toolchain build cannot run behind a TLS-intercepting proxy with rate-limited Docker Hub](short/03-12-26-app-toolchain-build-forced-pull.md)
 - 2026-11-30 · [Preserve TLS verification behind an explicitly trusted machine proxy CA](short/30-11-26-app-machine-ca-container-trust.md)
 - 2026-11-28 · [Report native Trivy database cache reuse and acquisition](short/28-11-26-app-scanner-database-cache-evidence.md)

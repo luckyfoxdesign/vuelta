@@ -1,6 +1,6 @@
 ---
-type: bug
-status: todo
+type: done_long
+status: done
 project: app
 created: 2026-12-06
 area:
@@ -12,7 +12,13 @@ source:
   kind: observation
 ---
 
+**Commits:**
+- app `71426b6` — "fix: retry Trivy DB download on textual gateway errors"
+
 # Retry Trivy DB download on textual gateway errors without a numeric status
+
+**Status:** done — app branch `fix/trivy-db-gateway-retry` (local, not pushed)
+**Last checked:** 2026-12-06
 
 Observed during the worker's cloud probe for the routine scanner CA adoption
 (`maintenance-worker-workspace` task `03-12-26-app-04-routine-scanner-ca-adoption`,
@@ -45,9 +51,26 @@ artifact-missing failures as transient. Raw proxy diagnostics stay out of output
 
 ## Done When
 
-- [ ] `Bad Gateway`, `Service Unavailable` and `Gateway Timeout` without a
+- [x] `Bad Gateway`, `Service Unavailable` and `Gateway Timeout` without a
   numeric code are classified as `transient_transport` and retried.
-- [ ] Table tests cover these texts. Existing cases (`authorization`,
+- [x] Table tests cover these texts. Existing cases (`authorization`,
   `integrity`, `artifact_unavailable`, a truly corrupt DB → `invalid_database`)
   keep their categories.
-- [ ] `docker compose run --rm test` and `lint` pass.
+- [x] `docker compose run --rm test` and `lint` pass.
+
+## Verification Evidence — 2026-12-06
+
+Branch `fix/trivy-db-gateway-retry` from `origin/task/scanner-database-cache-evidence`
+(`3a36bf0`), independent of PR #2 (no shared files).
+
+- `classifyDatabaseFailure` treats `bad gateway`, `service unavailable` and
+  `gateway timeout` as `transient_transport`. Authorization, integrity and
+  artifact checks still run first. Diff: 2 files, +8/−1.
+- `TestTrivyDatabaseRetryClassification`: three textual-status rows expect
+  `transient_transport` and 3 attempts; `unauthorized: bad gateway` stays
+  `authorization` after 1 attempt; the corrupt-metadata row stays `invalid_database`.
+- With the production change reverted, exactly the three new textual rows fail.
+- Docker (`--env-file /dev/null`): `test`, `lint` (0 issues), `build` and
+  `race go test -race ./internal/vulnscan` exit 0.
+
+[Short summary](../short/06-12-26-app-trivy-db-bad-gateway-unclassified.md)
