@@ -2,6 +2,7 @@
 # Done index
 
 ## app
+- 2026-12-06 · [Isolated Docker config hides user-installed buildx, so embedded image builds fall back to the legacy builder](short/06-12-26-app-isolated-docker-config-hides-buildx.md)
 - 2026-12-03 · [Repair toolchain build cannot run behind a TLS-intercepting proxy with rate-limited Docker Hub](short/03-12-26-app-toolchain-build-forced-pull.md)
 - 2026-11-28 · [Report native Trivy database cache reuse and acquisition](short/28-11-26-app-scanner-database-cache-evidence.md)
 - 2026-11-26 · [SM-08a — Живая registry-приёмка scan image и поставка CLI](short/26-11-26-app-server-maintenance-image-scan-live-acceptance.md)
