@@ -9,6 +9,7 @@ created: 2026-12-06
 
 **Commits:**
 - app `71426b6` — "fix: retry Trivy DB download on textual gateway errors"
+- app `115732c` — "Merge pull request #3 from luckyfoxdesign/fix/trivy-db-gateway-retry"
 
 ## What Changed
 
@@ -20,6 +21,6 @@ created: 2026-12-06
 - 4 table-test rows; without the fix exactly the 3 textual rows fail. Docker
   test/lint/build/race green.
 - Branch `fix/trivy-db-gateway-retry` is based on `task/scanner-database-cache-evidence`
-  and is local; push/PR pending owner decision.
+  and was merged via PR #3 (`115732c`).
 
 [Full plan](../long/06-12-26-app-trivy-db-bad-gateway-unclassified.md)

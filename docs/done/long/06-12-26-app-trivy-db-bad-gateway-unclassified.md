@@ -14,10 +14,11 @@ source:
 
 **Commits:**
 - app `71426b6` — "fix: retry Trivy DB download on textual gateway errors"
+- app `115732c` — "Merge pull request #3 from luckyfoxdesign/fix/trivy-db-gateway-retry"
 
 # Retry Trivy DB download on textual gateway errors without a numeric status
 
-**Status:** done — app branch `fix/trivy-db-gateway-retry` (local, not pushed)
+**Status:** done — merged into `task/scanner-database-cache-evidence` via PR #3 (`115732c`); CI `linux` green
 **Last checked:** 2026-12-06
 
 Observed during the worker's cloud probe for the routine scanner CA adoption
