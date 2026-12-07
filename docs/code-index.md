@@ -2,9 +2,6 @@
 
 # Code → Tasks Index
 
-### app/Dockerfile
-- todo · 17-07-26-app-self-contained-package-scanner-images — «Build self-contained package scanner images»
-
 ### app/PROJECT_MAP.md
 - done · 16-07-26-app-pin-lint-image-digest — «Pin Lint Image Digest»
 
@@ -13,20 +10,31 @@
 
 ### app/acceptance
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
-- todo · 17-07-26-app-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
+- todo · 17-07-26-app-phase1-9-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
+
+### app/acceptance/npm_transitive_fix_test.go
+- todo · 25-11-26-app-docker-desktop-copyback-file-identity — «Investigate file identity rejection after copyback in Docker Desktop acceptance»
+
+### app/acceptance/realengine_test.go
+- done · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
+
+### app/acceptance/vulnerability_fix_test.go
+- todo · 25-11-26-app-docker-desktop-copyback-file-identity — «Investigate file identity rejection after copyback in Docker Desktop acceptance»
 
 ### app/cmd/vuelta
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
-- todo · 17-07-26-app-scan-stage-results-diagnostics — «Report scan stages and safe actionable diagnostics»
-- todo · 17-07-26-app-toolchain-capability-profiles — «Add workspace-specific toolchain capability profiles»
-- todo · 17-07-26-app-toolchain-profile-build-command — «Add `vuelta toolchain build`: semi-automate building and registering a new profile»
-- todo · 17-07-26-app-toolchain-profile-suggest-command — «Add `vuelta toolchain suggest`: turn an unsupported project into a copy-pasteable build recipe»
 - wip · SECURITY_AUDIT_FABLE5 — «Инструкция для безопасной проверки CLI-проекта с Fable 5»
 
 ### app/cmd/vuelta-scheduler
 - wip · SECURITY_AUDIT_FABLE5 — «Инструкция для безопасной проверки CLI-проекта с Fable 5»
+
+### app/cmd/vuelta/cli.go
+- done · 25-07-26-app-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+
+### app/cmd/vuelta/docker.go
+- done · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
 
 ### app/cmd/vuelta/main.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
@@ -34,15 +42,28 @@
 
 ### app/cmd/vuelta/scan.go
 - done · 16-07-26-app-harden-local-tool-resolution — «Harden Local Tool Resolution»
+- done · 25-07-26-app-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+- done · 25-07-26-app-verbose-output-structure — «Structure `--verbose` Scan Output»
 - todo · 16-07-26-app-local-tool-approved-roots — «Local Tool Approved Install Roots (Optional)»
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
+
+### app/cmd/vuelta/scan_test.go
+- done · 25-07-26-app-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+- done · 25-07-26-app-verbose-output-structure — «Structure `--verbose` Scan Output»
+
+### app/cmd/vuelta/spinner.go
+- done · 25-07-26-app-scan-progress-indicator — «Interactive Progress Indicator During Scan»
+
+### app/cmd/vuelta/spinner_test.go
+- done · 25-07-26-app-scan-progress-indicator — «Interactive Progress Indicator During Scan»
 
 ### app/compose.yml
 - done · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
 - done · 16-07-26-app-pin-lint-image-digest — «Pin Lint Image Digest»
-- todo · 17-07-26-app-self-contained-package-scanner-images — «Build self-contained package scanner images»
 
 ### app/config.example.yaml
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
 
 ### app/deploy/com.vuelta.run.plist
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
@@ -69,33 +90,32 @@
 ### app/internal
 - wip · SECURITY_AUDIT_FABLE5 — «Инструкция для безопасной проверки CLI-проекта с Fable 5»
 
+### app/internal/adhoc/adhoc.go
+- todo · 25-11-26-app-docker-desktop-copyback-file-identity — «Investigate file identity rejection after copyback in Docker Desktop acceptance»
+
 ### app/internal/autofix/autofix.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/config
-- todo · 17-07-26-app-toolchain-capability-profiles — «Add workspace-specific toolchain capability profiles»
-- todo · 17-07-26-app-toolchain-profile-build-command — «Add `vuelta toolchain build`: semi-automate building and registering a new profile»
-- todo · 17-07-26-app-toolchain-profile-suggest-command — «Add `vuelta toolchain suggest`: turn an unsupported project into a copy-pasteable build recipe»
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
 
 ### app/internal/config/config.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
-- todo · 16-07-26-app-notification-secrets-extended-policy — «Notification Secrets Extended Policy (Optional)»
-
-### app/internal/configinit
-- todo · 17-07-26-app-toolchain-capability-profiles — «Add workspace-specific toolchain capability profiles»
-
-### app/internal/configinit/images.go
-- todo · 17-07-26-app-self-contained-package-scanner-images — «Build self-contained package scanner images»
+- done · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
+- wip · 30-11-26-app-machine-ca-container-trust — «Preserve TLS verification behind an explicitly trusted machine proxy CA»
 
 ### app/internal/configinit/init.go
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
+### app/internal/containertrust/
+- wip · 30-11-26-app-machine-ca-container-trust — «Preserve TLS verification behind an explicitly trusted machine proxy CA»
+
 ### app/internal/deployworker/compose.go
 - done · 13-07-26-app-init-g-production-deploy — «ТЗ: vuelta — часть G. Проверяемый production deploy и rollback»
+- done · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
-- todo · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/deployworker/tag.go
@@ -110,10 +130,21 @@
 
 ### app/internal/dockerexec
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
-- todo · 17-07-26-app-scan-stage-results-diagnostics — «Report scan stages and safe actionable diagnostics»
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
 
 ### app/internal/dockerexec/dockerexec.go
+- done · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
+- todo · 06-12-26-app-isolated-docker-config-hides-buildx — «Isolated Docker config hides user-installed buildx, so embedded image builds fall back to the legacy builder»
+
+### app/internal/dockerexec/endpoint_unix.go
+- done · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
+
+### app/internal/ecosystem/capabilities.go
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
+
+### app/internal/ecosystems/adapters.go
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
 
 ### app/internal/egress
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
@@ -121,10 +152,14 @@
 ### app/internal/egress/egress.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - done · 16-07-26-app-harden-egress-proxy — «Harden Egress Proxy»
+- todo · 06-12-26-app-isolated-docker-config-hides-buildx — «Isolated Docker config hides user-installed buildx, so embedded image builds fall back to the legacy builder»
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
 ### app/internal/gitexec
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
+
+### app/internal/githubalerts/
+- todo · 25-11-26-app-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
 
 ### app/internal/githubalerts/githubalerts.go
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
@@ -140,35 +175,43 @@
 - done · 16-07-26-app-harden-local-tool-resolution — «Harden Local Tool Resolution»
 - todo · 16-07-26-app-local-tool-approved-roots — «Local Tool Approved Install Roots (Optional)»
 
-### app/internal/logging
-- todo · 17-07-26-app-scan-stage-results-diagnostics — «Report scan stages and safe actionable diagnostics»
-
 ### app/internal/logging/logging.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
 
 ### app/internal/notify/notify.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
-- todo · 16-07-26-app-notification-secrets-extended-policy — «Notification Secrets Extended Policy (Optional)»
 
 ### app/internal/pipeline/pipeline.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 
+### app/internal/remediation/fix.go
+- todo · 25-11-26-app-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
+
+### app/internal/remediation/fix_test.go
+- todo · 25-11-26-app-vulnerability-focus-06-dependabot-local-verification — «SM-04.6 — `vuelta fix` для находок Dependabot после локальной проверки»
+
 ### app/internal/repopolicy/compose_images_test.go
 - done · 16-07-26-app-pin-lint-image-digest — «Pin Lint Image Digest»
+
+### app/internal/runlease
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
 
 ### app/internal/sandbox/sandbox.go
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
 
-### app/internal/scanner
-- todo · 17-07-26-app-toolchain-capability-profiles — «Add workspace-specific toolchain capability profiles»
+### app/internal/scancontainer
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
+
+### app/internal/scancontainer/scancontainer.go
+- wip · 30-11-26-app-machine-ca-container-trust — «Preserve TLS verification behind an explicitly trusted machine proxy CA»
+
+### app/internal/scaninput/archive.go
+- todo · 25-11-26-app-docker-desktop-copyback-file-identity — «Investigate file identity rejection after copyback in Docker Desktop acceptance»
 
 ### app/internal/scanner/scanner.go
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
-
-### app/internal/scheduler
-- todo · 17-07-26-app-scan-stage-results-diagnostics — «Report scan stages and safe actionable diagnostics»
 
 ### app/internal/tasks/tasks.go
 - done · 13-07-26-app-init-d-deploy-notify — «ТЗ: vuelta — часть D. Деплой-задача, уведомления, CLI, планировщик, логирование»
@@ -177,7 +220,7 @@
 
 ### app/internal/testfixture
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
-- todo · 17-07-26-app-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
+- todo · 17-07-26-app-phase1-9-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
 
 ### app/internal/testrunner/testrunner.go
 - done · 13-07-26-app-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»
@@ -189,25 +232,23 @@
 
 ### app/internal/toolchain
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
-- todo · 17-07-26-app-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
-- todo · 17-07-26-app-toolchain-profile-build-command — «Add `vuelta toolchain build`: semi-automate building and registering a new profile»
-- todo · 17-07-26-app-toolchain-profile-suggest-command — «Add `vuelta toolchain suggest`: turn an unsupported project into a copy-pasteable build recipe»
+- todo · 17-07-26-app-phase1-9-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
+
+### app/internal/toolchain/build.go
+- todo · 06-12-26-app-isolated-docker-config-hides-buildx — «Isolated Docker config hides user-installed buildx, so embedded image builds fall back to the legacy builder»
 
 ### app/internal/updater
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
-- todo · 17-07-26-app-scan-stage-results-diagnostics — «Report scan stages and safe actionable diagnostics»
-- todo · 17-07-26-app-toolchain-capability-profiles — «Add workspace-specific toolchain capability profiles»
 
 ### app/internal/updater/snapshot.go
-- todo · 17-07-26-app-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
-- todo · 17-07-26-app-self-contained-package-scanner-images — «Build self-contained package scanner images»
+- done · 17-07-26-app-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
 
 ### app/internal/updater/updater.go
 - done · 13-07-26-app-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
-- todo · 16-07-26-app-docker-context-identity — «Docker Context And Daemon Identity»
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
-- todo · 17-07-26-app-self-contained-package-scanner-images — «Build self-contained package scanner images»
+- todo · 28-07-26-app-adaptive-scanner-memory-budget — «Add A Daemon-Aware Scanner Memory Budget»
+- wip · 30-11-26-app-machine-ca-container-trust — «Preserve TLS verification behind an explicitly trusted machine proxy CA»
 
 ### app/internal/updater/updater_docker_image.go
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
@@ -215,34 +256,26 @@
 ### app/internal/updater/updater_stacks.go
 - done · 13-07-26-app-fix-updater-command-isolation — «Устранить shell injection и усилить контейнер updater»
 
-### app/internal/updatesnapshot
-- todo · 17-07-26-app-toolchain-capability-profiles — «Add workspace-specific toolchain capability profiles»
-
 ### app/internal/vulnscan
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
-- todo · 17-07-26-app-scan-stage-results-diagnostics — «Report scan stages and safe actionable diagnostics»
 
 ### app/internal/vulnscan/vulnscan.go
 - done · 16-07-26-app-harden-docker-command-boundary — «Harden Docker Command Boundary»
 - todo · 16-07-26-app-migrate-docker-backend-to-sdk — «Migrate Docker Backend To Official SDKs»
 - todo · 16-07-26-app-migrate-git-backend-to-library — «Migrate Git Backend To A Library»
+- wip · 30-11-26-app-machine-ca-container-trust — «Preserve TLS verification behind an explicitly trusted machine proxy CA»
 
 ### app/scanner-images
 - done · 17-07-26-app-real-engine-scan-acceptance-matrix — «Add real-engine scan acceptance matrix»
-- todo · 17-07-26-app-toolchain-profile-build-command — «Add `vuelta toolchain build`: semi-automate building and registering a new profile»
-- todo · 17-07-26-app-toolchain-profile-suggest-command — «Add `vuelta toolchain suggest`: turn an unsupported project into a copy-pasteable build recipe»
 
 ### app/scanner-images/bun-ncu.Dockerfile
-- todo · 17-07-26-app-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
+- done · 17-07-26-app-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
 
 ### app/scanner-images/python-pip-tools.Dockerfile
-- todo · 17-07-26-app-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
+- done · 17-07-26-app-node-bun-and-pip-tools-scan-gaps — «Fix node/bun and python/pip-tools scan gaps»
 
 ### app/scripts/real-engine-acceptance.sh
-- todo · 17-07-26-app-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
-
-### app/src/...
-- todo · 00-00-00-app-example-task — «Example Task»
+- todo · 17-07-26-app-phase1-9-linux-engine-scan-smoke — «Run the real-engine acceptance matrix on Linux Docker Engine»
 
 ### app/testdata/fixtures/
 - done · 13-07-26-app-fix-compose-policy-boundaries — «Закрыть обходы Compose policy за пределы sandbox»

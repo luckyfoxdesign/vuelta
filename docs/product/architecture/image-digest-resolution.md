@@ -75,7 +75,7 @@ reports that resolved digest back in its JSON output's
 `Metadata.RepoDigests`. `internal/vulnscan` reads it from there
 (`extractRepoDigest`) instead of adding a second client or a host-side
 `docker manifest inspect` call. Scanning a tag is the same trivy invocation,
-over the same `--image-src registry` / egress-proxied path, that digest
+over the same `--image-src remote` / egress-proxied path, that digest
 scanning already used — resolution introduces no new trust boundary and no
 extra network round trip.
 
