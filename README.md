@@ -1,3 +1,10 @@
+> **Archived 2026-12-08.** This workspace moved into
+> [luckyfoxdesign/maintenance-worker-workspace](https://github.com/luckyfoxdesign/maintenance-worker-workspace):
+> docs and tasks live in its `docs/` (project `vuelta`, files `*-vuelta-*`, architecture in
+> `docs/product/architecture/vuelta/`), and the CLI code
+> [luckyfoxdesign/vuelta-cli](https://github.com/luckyfoxdesign/vuelta-cli) is checked out there as `vuelta/`.
+> This repo is read-only history.
+
 # Vuelta Workspace
 
 This repo stores shared LLM context, task docs, and product docs for `vuelta` — a CLI for vulnerability scanning and conservative repair of dependencies and referenced Docker images. Scheduling, project tests, Git operations and deployment belong to the consumer.
